@@ -3,3 +3,28 @@
 .brand-mark{font-size:9px;font-weight:800;letter-spacing:-.5px;border-radius:5px;background:#211d17}.brand{letter-spacing:1.5px}.catalog{padding:10px 0 70px}.catalog-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.catalog-heading h2{font:600 clamp(24px,3vw,32px) Manrope;margin:9px 0 0}.catalog-note{font:700 8px Manrope;letter-spacing:1.2px;color:#858790}.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.catalog-card{background:linear-gradient(145deg,#15181e,#101216);border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;min-height:310px}.catalog-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.course-index{font:700 18px Manrope;color:var(--gold)}.catalog-card h3{font:600 21px Manrope;margin:10px 0}.catalog-card>p{font-size:12px;line-height:1.8;color:#a2a4ab;margin:0 0 18px}.catalog-stats{display:flex;flex-wrap:wrap;gap:12px;color:#858790;font-size:10px;margin-top:auto;padding:12px 0}.catalog-card .progress-track{margin-bottom:16px}.catalog-card .button{align-self:flex-start}.course-view{padding-bottom:70px}.course-intro{padding:36px 0 26px;max-width:760px}.course-intro h2{font:600 clamp(32px,5vw,48px) Manrope;letter-spacing:-1.5px;margin:12px 0}.course-intro .hero-copy{font-size:14px}.course-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:18px}.course-layout .course-card{min-width:0}.question{margin:0}.question h3{line-height:1.6}.option{line-height:1.55}.result p{margin:8px 0;color:#cfc1a5;font-size:11px}.certificate-brand{font-weight:800}.certificate h2{font-size:clamp(25px,4vw,40px)}
 @media(max-width:760px){.course-grid,.course-layout{grid-template-columns:1fr}.catalog-heading{align-items:start;gap:10px;flex-direction:column}.catalog-card{min-height:275px}.course-intro{padding-top:28px}.catalog{padding-bottom:45px}}
 @media print{.course-view,.quiz-view{display:none!important}}
+
+/* Academy 085 — refinamento do catálogo e da lista de aulas */
+.catalog-filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+.filter-chip{appearance:none;border:1px solid #30343d;background:#12151a;color:#aeb0b7;border-radius:999px;padding:9px 15px;font:600 11px Manrope;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.filter-chip:hover{border-color:#80633a;color:#f0d39a}
+.filter-chip.active{background:#302719;border-color:#9a7540;color:#f0d39a}
+.catalog-group{display:inline-flex;align-self:flex-start;margin-bottom:12px;padding:5px 9px;border:1px solid #5c482d;border-radius:3px;color:#e1bd7e;background:#211b13;font:700 9px Manrope;letter-spacing:1px;text-transform:uppercase}
+.lesson-list{display:grid;gap:10px;margin-top:24px}
+.lesson-row{width:100%;min-width:0;appearance:none;text-align:left;color:var(--text);background:linear-gradient(145deg,#1a1d24,#14171c);border:1px solid #2b3039;border-radius:9px;padding:15px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.lesson-row:hover,.lesson-row:focus-visible{background:linear-gradient(145deg,#20232a,#171a20);border-color:#80633a;outline:none}
+.lesson-row:focus-visible{box-shadow:0 0 0 3px #d6ae6833}
+.lesson-row.done{border-color:#625033;background:linear-gradient(145deg,#211e18,#17191c)}
+.lesson-number{width:38px;height:38px;border-radius:8px;background:#111419;border:1px solid #373c46;color:#c5a66f;font:700 11px Manrope}
+.lesson-row.done .lesson-number{background:#342b1d;border-color:#80633a;color:#f0d39a}
+.lesson-info{min-width:0}
+.lesson-info strong{font-size:13px;line-height:1.45}
+.lesson-info small{display:block;font-size:10px;line-height:1.5}
+.lesson-arrow{font-size:17px;color:#b99a63;flex:none}
+@media(max-width:760px){
+  .catalog-filters{gap:7px;margin-bottom:16px}
+  .filter-chip{padding:9px 12px;font-size:10px}
+  .lesson-row{padding:13px 12px;gap:11px}
+  .lesson-number{width:34px;height:34px}
+  .lesson-info strong{font-size:12px}
+}
