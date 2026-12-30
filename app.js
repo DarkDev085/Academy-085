@@ -1,3 +1,5 @@
+const APP_VERSION = '1.0 V6.33';
+const APP_UPDATED = '30/12/2026';
 const makeLesson = (title, minutes, intro, sections, takeaway, quiz) => ({title, minutes, intro, sections, takeaway, quiz});
 const q = (question, options, answer, explanation) => ({question, options, answer, explanation});
 
@@ -181,6 +183,35 @@ const COURSE_GROUP_BY_ID = {
   'blockchain-web3': 'technology',
   'financas-pessoais': 'economy'
 };
+
+// Módulos organizam as aulas existentes. Os índices e a ordem original são preservados
+// para que o progresso salvo na V6 continue apontando para as mesmas aulas.
+const COURSE_MODULES = {
+  'bitcoin-zero': [
+    { start: 0, end: 2, title: 'Fundamentos do Bitcoin', description: 'Dinheiro digital, rede e estrutura dos blocos.' },
+    { start: 3, end: 5, title: 'Emissão, transações e segurança', description: 'Oferta, funcionamento das transações e riscos.' },
+    { start: 6, end: 8, title: 'Mercado e leitura de preço', description: 'Oferta e demanda, gráficos e contexto de mercado.' },
+    { start: 9, end: 10, title: 'Estratégia e proteção', description: 'Planejamento, custos e cuidados com seus ativos.' }
+  ],
+  'mercado-analise': [
+    { start: 0, end: 1, title: 'Estrutura do mercado', description: 'Negociação, preços e leitura de candles.' },
+    { start: 2, end: 4, title: 'Interpretação do gráfico', description: 'Tendências, regiões, volume e indicadores.' },
+    { start: 5, end: 5, title: 'Construção de cenários', description: 'Transforme observações em uma análise verificável.' }
+  ],
+  'estrategia-seguranca': [
+    { start: 0, end: 2, title: 'Planejamento e custos', description: 'Orçamento, aportes e custos de operação.' },
+    { start: 3, end: 5, title: 'Custódia e prevenção', description: 'Carteiras, recuperação de acesso e golpes.' }
+  ],
+  'blockchain-web3': [
+    { start: 0, end: 1, title: 'Fundamentos de blockchain', description: 'Casos de uso, redes e formas de participação.' },
+    { start: 2, end: 3, title: 'Contratos e ativos digitais', description: 'Programas, tokens, moedas e NFTs.' },
+    { start: 4, end: 5, title: 'Aplicações e avaliação de riscos', description: 'DeFi, limites técnicos e análise de projetos.' }
+  ],
+  'financas-pessoais': [
+    { start: 0, end: 2, title: 'Organização financeira', description: 'Diagnóstico, orçamento, reserva e objetivos.' },
+    { start: 3, end: 5, title: 'Decisões financeiras', description: 'Dívidas, inflação, risco e diversificação.' }
+  ]
+};
 let activeCatalogFilter = 'all';
 
 function getCourseMinutes(course) {
@@ -191,6 +222,18 @@ function formatDuration(totalMinutes) {
   const minutes = totalMinutes % 60;
   if (!hours) return `${minutes} min`;
   return minutes ? `${hours}h ${String(minutes).padStart(2, '0')}min` : `${hours}h`;
+}
+
+function getCourseModules(course) {
+  return COURSE_MODULES[course.id] || [{ start: 0, end: course.lessons.length - 1, title: 'Conteúdo do curso', description: 'Aulas e atividades de aprendizagem.' }];
+}
+function getLessonModule(course, lessonIndex) {
+  return getCourseModules(course).find(module => lessonIndex >= module.start && lessonIndex <= module.end);
+}
+function getCourseProgress(course) {
+  const saved = courseState(course.id);
+  const completed = saved.completed.length;
+  return { saved, completed, total: course.lessons.length, percent: course.lessons.length ? Math.round(completed / course.lessons.length * 100) : 0 };
 }
 
 const STORAGE='academy085_progress_v1';
@@ -297,15 +340,27 @@ function renderCourse(){
   $('course-progress-label').textContent=`${done} de ${total} aulas concluídas`;
   $('course-progress-bar').style.width=`${total ? done/total*100 : 0}%`;
   const list=$('lesson-list');list.replaceChildren();
-  activeCourse.lessons.forEach((l,i)=>{
-    const complete=s.completed.includes(i),row=document.createElement('button');
-    row.type='button';row.className=`lesson-row ${complete?'done':''}`;
-    row.setAttribute('aria-label',`Abrir aula ${i+1}: ${l.title}${complete?', concluída':''}`);
-    row.innerHTML=`<span class="lesson-number">${complete?'✓':String(i+1).padStart(2,'0')}</span><span class="lesson-info"><strong>${l.title}</strong><small>${l.minutes} min estimados · ${l.wordCount.toLocaleString('pt-BR')} palavras · ${complete?'Aula concluída':'Leitura, prática e avaliação'}</small></span><span class="lesson-arrow" aria-hidden="true">↗</span>`;
-    row.addEventListener('click',()=>openLesson(i));list.appendChild(row);
+  const modules=getCourseModules(activeCourse);
+  modules.forEach((module,moduleIndex)=>{
+    const moduleDone=s.completed.filter(index=>index>=module.start&&index<=module.end).length;
+    const moduleTotal=module.end-module.start+1;
+    const heading=document.createElement('div');
+    heading.className='module-heading';
+    heading.innerHTML=`<div class="module-heading-copy"><span class="module-kicker">MÓDULO ${String(moduleIndex+1).padStart(2,'0')}</span><strong>${module.title}</strong><small>${module.description}</small></div><span class="module-count">${moduleDone}/${moduleTotal}</span>`;
+    list.appendChild(heading);
+    for(let i=module.start;i<=module.end;i++){
+      const l=activeCourse.lessons[i];
+      if(!l)continue;
+      const complete=s.completed.includes(i),row=document.createElement('button');
+      row.type='button';row.className=`lesson-row ${complete?'done':''}`;
+      row.setAttribute('aria-label',`Abrir aula ${i+1}: ${l.title}${complete?', concluída':''}`);
+      row.innerHTML=`<span class="lesson-number">${complete?'✓':String(i+1).padStart(2,'0')}</span><span class="lesson-info"><strong>${l.title}</strong><small>${l.minutes} min estimados · ${l.wordCount.toLocaleString('pt-BR')} palavras · ${complete?'Aula concluída':'Leitura, prática e avaliação'}</small></span><span class="lesson-arrow" aria-hidden="true">↗</span>`;
+      row.addEventListener('click',()=>openLesson(i));list.appendChild(row);
+    }
   });
-  const unlocked=done===total;$('exam-button').disabled=!unlocked&&!s.passed;$('exam-button').textContent=s.passed?'Ver certificado ↗':unlocked?'Iniciar prova final ↗':'Continue aprendendo';$('exam-status').textContent=s.passed?'Aprovado. Seu certificado está disponível.':unlocked?'Todas as aulas e testes concluídos. A prova final está liberada!':'Conclua todas as aulas e seus testes para liberar a avaliação final.'}
-function openLesson(index){activeLesson=index;currentView='lesson';hideAll();$('lesson-view').classList.remove('hidden');const l=activeCourse.lessons[index],s=courseState(activeCourse.id);$('lesson-counter').textContent=`AULA ${String(index+1).padStart(2,'0')} / ${String(activeCourse.lessons.length).padStart(2,'0')}`;$('lesson-title').textContent=l.title;$('lesson-body').innerHTML=`<div class="lesson-meta"><span>◷ ${l.readingMinutes} min de leitura</span><span>✎ ${l.quiz.length} questões</span><span>≈ ${l.minutes} min no total</span></div><p>${l.intro}</p>`+l.sections.map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join('')+`<div class="callout"><strong>Para guardar:</strong> ${l.takeaway}</div>`;$('lesson-quiz-button').textContent=s.completed.includes(index)?'Rever avaliação da aula ↗':'Fazer avaliação da aula ↗';$('next-button').style.display=index===activeCourse.lessons.length-1?'none':'inline-block';scrollTop()}
+  const unlocked=done===total;$('exam-button').disabled=!unlocked&&!s.passed;$('exam-button').textContent=s.passed?'Ver certificado ↗':unlocked?'Iniciar prova final ↗':'Continue aprendendo';$('exam-status').textContent=s.passed?'Aprovado. Seu certificado está disponível.':unlocked?'Todas as aulas e seus testes concluídos. A prova final está liberada!':'Conclua todas as aulas e seus testes para liberar a avaliação final.';
+}
+function openLesson(index){activeLesson=index;currentView='lesson';hideAll();$('lesson-view').classList.remove('hidden');const l=activeCourse.lessons[index],s=courseState(activeCourse.id);$('lesson-counter').textContent=`AULA ${String(index+1).padStart(2,'0')} / ${String(activeCourse.lessons.length).padStart(2,'0')}`;$('lesson-title').textContent=l.title;const lessonModule=getLessonModule(activeCourse,index);$('lesson-body').innerHTML=`<div class="lesson-meta"><span>▤ ${lessonModule?.title||'Conteúdo do curso'}</span><span>◷ ${l.readingMinutes} min de leitura</span><span>✎ ${l.quiz.length} questões</span><span>≈ ${l.minutes} min no total</span></div><p>${l.intro}</p>`+l.sections.map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join('')+`<div class="callout"><strong>Para guardar:</strong> ${l.takeaway}</div>`;$('lesson-quiz-button').textContent=s.completed.includes(index)?'Rever avaliação da aula ↗':'Fazer avaliação da aula ↗';$('next-button').style.display=index===activeCourse.lessons.length-1?'none':'inline-block';scrollTop()}
 function renderQuestions(target,questions,prefix){$(target).innerHTML='';questions.forEach((item,i)=>{const fs=document.createElement('fieldset');fs.className='question';fs.style.border='0';const h=document.createElement('h3');h.textContent=`${i+1}. ${item.question}`;fs.appendChild(h);item.options.forEach((opt,j)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name=`${prefix}${i}`;input.value=j;input.required=true;label.append(input,document.createTextNode(' '+opt));fs.appendChild(label)});$(target).appendChild(fs)})}
 function openQuiz(){currentView='quiz';hideAll();$('quiz-view').classList.remove('hidden');const l=activeCourse.lessons[activeLesson];$('quiz-title').textContent=l.title;$('quiz-result').classList.add('hidden');$('quiz-form').reset();renderQuestions('quiz-questions',l.quiz,'lq');scrollTop()}
 function grade(formId,questions,prefix){let score=0;questions.forEach((q,i)=>{const selected=document.querySelector(`input[name="${prefix}${i}"]:checked`);if(selected&&Number(selected.value)===q.answer)score++});return score}
@@ -338,6 +393,19 @@ function renderDashboard(){
  $('stat-done').textContent=String(done);$('stat-courses').textContent=`${passed}/${courses.length}`;$('stat-percent').textContent=`${Math.round(done/totalLessons*100)}%`;
  $('dashboard-name').value=state.name||'';
  $('dashboard-message').textContent=done?`Você já concluiu ${done} de ${totalLessons} aulas. Continue no seu ritmo.`:'Seu progresso fica salvo neste navegador. Comece por uma aula e avance no seu ritmo.';
+ const path=$('learning-path');
+ if(path){
+   path.replaceChildren();
+   courses.forEach((course,index)=>{
+     const progress=getCourseProgress(course);
+     const card=document.createElement('article');
+     card.className='path-course';
+     const status=progress.saved.passed?'Curso aprovado':progress.completed===0?'Ainda não iniciado':`${progress.completed}/${progress.total} aulas concluídas`;
+     card.innerHTML=`<div class="path-course-top"><span class="path-step">ETAPA ${String(index+1).padStart(2,'0')}</span><span class="path-status ${progress.saved.passed?'is-complete':''}">${progress.saved.passed?'✓ ':''}${status}</span></div><strong>${course.title}</strong><small>${COURSE_GROUPS[COURSE_GROUP_BY_ID[course.id]].label} · ${course.level}</small><div class="progress-track"><div style="width:${progress.saved.passed?100:progress.percent}%"></div></div><button type="button" class="path-open">${progress.saved.passed?'Revisar curso':'Abrir curso'} ↗</button>`;
+     card.querySelector('.path-open').addEventListener('click',()=>openCourse(course.id));
+     path.appendChild(card);
+   });
+ }
 }
 function showFavorites(){const ids=state.favorites||[];if(!ids.length){$('dashboard-message').textContent='Você ainda não adicionou cursos aos favoritos.';return;}activeCatalogFilter='all';renderCatalog();$('course-grid').querySelectorAll('.catalog-card').forEach(card=>{const title=card.querySelector('h3')?.textContent;const course=courses.find(c=>c.title===title);if(course&&!ids.includes(course.id))card.remove();});$('catalog').scrollIntoView({behavior:'smooth'});}
 function openTools(){currentView='tools';hideAll();$('tools-view').classList.remove('hidden');$('study-notes').value=state.notes||'';updateConverters();scrollTop();}
@@ -347,6 +415,14 @@ $('show-favorites').addEventListener('click',showFavorites);$('tools-open').addE
 $('btc-input').addEventListener('input',updateConverters);$('satoshi-input').addEventListener('input',updateConverters);
 $('study-notes').addEventListener('input',e=>{state.notes=e.target.value.slice(0,12000);save();$('notes-status').textContent='Salvo neste navegador.';});
 
+function applyAppVersion(){
+  document.querySelectorAll('[data-app-version]').forEach(node=>{node.textContent=APP_VERSION;});
+  document.querySelectorAll('[data-app-updated]').forEach(node=>{node.textContent=APP_UPDATED;});
+  const meta=document.querySelector('meta[name="application-version"]');if(meta)meta.content=APP_VERSION;
+  document.title=`Academy 085 — ${APP_VERSION}`;
+}
+
+applyAppVersion();
 applyPreferences();
 renderDashboard();
 showHome();

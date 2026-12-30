@@ -1,4 +1,7 @@
-ACADEMY 085 — VERSÃO 1.0 V6
+ACADEMY 085 — VERSÃO 1.0 V6.33
 
-Substitua os quatro arquivos da raiz do repositório pelos arquivos desta pasta.
-O login GitHub, sincronização e verificação pública de certificados ainda dependem de backend e não estão ativos nesta versão.
+Substitua index.html, app.js, styles.css e README.md pelos arquivos desta pasta na raiz do repositório.
+
+A V6.33 organiza as aulas em módulos e adiciona a rota acadêmica sugerida. Os cinco cursos e o progresso local da V6 são preservados.
+
+Login real, sincronização entre dispositivos e verificação pública de certificados continuam dependendo de backend e não estão ativos.

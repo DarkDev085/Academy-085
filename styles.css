@@ -178,3 +178,26 @@ body[data-theme="light"] footer{border-color:#24231f18}
 .dashboard-panel{margin:22px 0 58px;padding:25px 27px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,var(--panel),var(--panel2))}
 .dashboard-head{display:flex;align-items:end;justify-content:space-between;gap:20px}.dashboard-head h2{font:700 25px Manrope;margin:8px 0 0}.dashboard-name{display:grid;gap:7px;color:var(--muted);font-size:10px}.dashboard-name input,.settings-panel input,.settings-panel textarea{min-width:220px;padding:11px 12px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--text);font:inherit}.dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.dashboard-stats article{display:grid;gap:5px;padding:16px;border:1px solid var(--line);border-radius:5px;background:var(--bg)}.dashboard-stats strong{font:800 25px Manrope;color:var(--accent)}.dashboard-stats span{font:700 9px Manrope;letter-spacing:1px;color:var(--muted)}.dashboard-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}.catalog-actions{display:flex;gap:9px;align-items:center}.catalog-actions .button{flex:1}.favorite-button{height:39px;min-width:42px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);color:var(--accent);font-size:20px;cursor:pointer}.tool-output{padding:14px 16px;margin:0 0 16px;border-left:2px solid var(--accent);background:var(--panel2);font:700 15px Manrope;color:var(--accent)}.tool-subtitle{margin-top:34px!important}.settings-panel textarea{width:100%;box-sizing:border-box;resize:vertical}.version-label{color:var(--accent)!important;font:700 9px Manrope;letter-spacing:1px}.footer-tools{border:0;background:none;color:var(--muted);font:600 10px 'DM Sans';cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:650px){.dashboard-panel{padding:18px;margin-bottom:42px}.dashboard-head{align-items:stretch;flex-direction:column}.dashboard-name input{width:100%;box-sizing:border-box}.dashboard-stats{gap:7px}.dashboard-stats article{padding:11px 8px}.dashboard-stats strong{font-size:21px}.dashboard-stats span{font-size:7px}.dashboard-bottom{align-items:flex-start;flex-direction:column}footer{gap:12px;align-items:flex-start;flex-wrap:wrap}.version-label{width:100%}}
+
+
+/* V6.33 — estrutura acadêmica e rota de aprendizagem */
+.learning-path-heading{margin-top:30px;padding-top:24px;border-top:1px solid var(--line,rgba(255,255,255,.09))}
+.learning-path-heading h3{margin:5px 0 6px;font-family:Manrope,sans-serif;font-size:1.15rem}
+.learning-path-heading p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.6}
+.learning-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.path-course{display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid var(--line,rgba(255,255,255,.09));border-radius:14px;background:var(--panel,rgba(255,255,255,.025));min-width:0}
+.path-course-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.path-step,.module-kicker{font-size:.66rem;font-weight:800;letter-spacing:.12em;color:var(--accent,#d6aa43)}
+.path-status{font-size:.68rem;color:var(--muted);text-align:right}
+.path-status.is-complete{color:var(--accent,#d6aa43)}
+.path-course>strong{font-family:Manrope,sans-serif;font-size:.94rem;line-height:1.35}
+.path-course>small{color:var(--muted);font-size:.75rem}
+.path-course .progress-track{height:5px;margin:2px 0}
+.path-open{align-self:flex-start;padding:4px 0;border:0;background:none;color:var(--accent,#d6aa43);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.module-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 8px;padding:14px 15px;border:1px solid var(--line,rgba(255,255,255,.09));border-radius:12px;background:var(--panel,rgba(255,255,255,.025))}
+.module-heading:first-child{margin-top:0}
+.module-heading-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.module-heading-copy strong{font-family:Manrope,sans-serif;font-size:.93rem}
+.module-heading-copy small{color:var(--muted);font-size:.76rem;line-height:1.45}
+.module-count{flex:none;color:var(--accent,#d6aa43);font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.learning-path{grid-template-columns:1fr}.module-heading{align-items:flex-start}.module-count{padding-top:14px}}
