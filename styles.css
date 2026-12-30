@@ -98,3 +98,78 @@ body[data-theme="light"] footer{border-color:#24231f18}
   .setting-field select{max-width:none;width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Academy 085 · refinamentos da atualização educacional */
+.lesson-meta{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.lesson-meta span{border:1px solid var(--line);background:var(--panel2);color:var(--gold2);padding:8px 11px;border-radius:4px;font:600 10px Manrope;letter-spacing:.2px}
+.lesson-body{font-size:15px;line-height:1.95;max-width:75ch}
+.lesson-body h3{margin-top:31px;padding-left:12px;border-left:2px solid var(--gold);line-height:1.45}
+.lesson-body p{margin:0 0 17px}
+.lesson-body .callout{border:1px solid rgba(214,174,104,.24);border-left:3px solid var(--gold);border-radius:5px;padding:17px 19px;line-height:1.8}
+.question{padding:23px 0}
+.question h3{font-size:15px}
+.option{padding:10px 12px;border:1px solid transparent;border-radius:5px;transition:background .15s,border-color .15s}
+.option:hover{background:var(--panel2);border-color:var(--line)}
+.option input{width:15px;height:15px;flex:none}
+.result{border-radius:6px}
+.catalog-card{position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.catalog-card::after{content:"₿";position:absolute;right:19px;top:55px;font:800 76px Manrope;color:rgba(214,174,104,.045);pointer-events:none}
+.catalog-card:hover{transform:translateY(-3px);border-color:rgba(214,174,104,.42);box-shadow:0 15px 35px #0003}
+.catalog-card>*{position:relative;z-index:1}
+.catalog-card .button{margin-top:5px}
+.certificate{position:relative;overflow:hidden;background:#090a0c;color:#f2eee5;padding:14px;border:1px solid #c69a3d;box-shadow:0 22px 65px #0008;aspect-ratio:1.414/1}
+.certificate::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(191,143,43,.11),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 1px,transparent 1px 5px);pointer-events:none}
+.certificate-inner{height:100%;min-height:0;border:2px solid #b8892f;padding:clamp(17px,3.2vw,42px) clamp(15px,4vw,55px);display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 45%);position:relative}
+.certificate-inner::before,.certificate-inner::after{content:"";position:absolute;width:52px;height:52px;border-color:#d5a63f;border-style:solid;opacity:.8}
+.certificate-inner::before{top:10px;left:10px;border-width:2px 0 0 2px}
+.certificate-inner::after{right:10px;bottom:10px;border-width:0 2px 2px 0}
+.certificate-topline{position:absolute;top:17px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center}
+.certificate-brand{color:#e7c16d;font:800 11px Manrope;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.certificate-brand b{font-size:24px;border:1px solid #c89b3f;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.certificate-seal{font:700 8px Manrope;letter-spacing:1.4px;color:#a78b55;border:1px solid #66502a;padding:7px 9px}
+.certificate-emblem{display:grid;place-items:center;width:52px;height:52px;border:2px solid #c99a3b;border-radius:50%;color:#e6bd5e;font:700 36px Manrope;margin:12px 0 5px;box-shadow:0 0 0 5px rgba(201,154,59,.08)}
+.certificate-kicker{font:700 10px Manrope;letter-spacing:4px;color:#d7aa4b;margin-top:5px}
+.certificate h2{font:800 clamp(24px,4.1vw,49px)/1.05 Manrope;letter-spacing:2px;color:#f2eee5;margin:7px 0 8px;text-align:center}
+.certificate-intro{margin:8px 0 0!important;color:#c9c4b9!important;font-size:clamp(10px,1.3vw,14px)!important}
+.certificate h3{font:italic 500 clamp(23px,4vw,43px)/1.15 Georgia,serif;color:#f4eee2;margin:8px 0 3px;border-bottom:1px solid #c99a3b;min-width:52%;padding:0 15px 8px;overflow-wrap:anywhere}
+.certificate-rule{display:none}
+.certificate-description{max-width:680px;margin:8px auto 0!important;color:#d1ccc2!important;font-size:clamp(9px,1.2vw,13px)!important;line-height:1.65!important}
+.certificate-description strong{color:#e5b64d}
+.certificate-congrats{color:#e1b34d!important;font:italic 600 clamp(11px,1.6vw,17px) Georgia,serif;margin:10px 0 0!important}
+.certificate-bottom{width:100%;display:flex;justify-content:space-around;gap:18px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(201,154,59,.4);color:#e7d5ad}
+.certificate-bottom div{display:grid;gap:5px;text-align:center}
+.certificate-bottom strong{border:0;padding:0;color:#f3e7ca;font-size:clamp(10px,1.5vw,16px);letter-spacing:1px}
+.certificate-bottom small{font:700 7px Manrope;letter-spacing:1.4px;color:#b39a69}
+.certificate-id{margin-top:12px;color:#bba16b;font:700 7px Manrope;letter-spacing:1px;overflow-wrap:anywhere;text-align:center}
+.certificate-id span{color:#ead19b}
+.certificate-disclaimer{max-width:700px;margin-top:5px;color:#817967;font-size:7px;line-height:1.4;text-align:center}
+.certificate-actions{align-items:end}
+.certificate-actions .button{min-height:40px}
+@media(max-width:650px){
+  .certificate{aspect-ratio:auto;min-height:480px;padding:8px}
+  .certificate-inner{min-height:460px;padding:65px 15px 20px}
+  .certificate-topline{top:12px;left:13px;right:13px}
+  .certificate-seal{font-size:6px;padding:5px}
+  .certificate-brand{font-size:8px;letter-spacing:1px}
+  .certificate-brand b{width:25px;height:25px;font-size:18px}
+  .certificate-emblem{width:43px;height:43px;font-size:29px}
+  .certificate h2{font-size:clamp(23px,8vw,36px)}
+  .certificate h3{font-size:clamp(24px,8vw,36px);max-width:100%}
+  .certificate-bottom{margin-top:28px}
+  .lesson-meta span{font-size:9px}
+}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#090a0c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .certificate{width:100%;height:190mm;aspect-ratio:auto;min-height:0;padding:5mm;box-shadow:none;border:1px solid #c69a3d}
+  .certificate-inner{height:100%;min-height:0;padding:10mm 14mm}
+  .certificate-topline{top:6mm;left:8mm;right:8mm}
+  .certificate-emblem{width:17mm;height:17mm;font-size:12mm}
+  .certificate h2{font-size:28pt}
+  .certificate h3{font-size:27pt}
+  .certificate-description{font-size:10pt!important}
+  .certificate-congrats{font-size:13pt!important}
+  .certificate-bottom{margin-top:auto}
+  .certificate-id{font-size:7pt}
+  .certificate-disclaimer{font-size:6pt}
+}

@@ -1,30 +1,37 @@
-ACADEMY 085 — ATUALIZAÇÃO COMPLETA
+ACADEMY 085 — ATUALIZAÇÃO V5
 
-Arquivos do site:
+ARQUIVOS DO SITE
 - index.html
-- styles.css
 - app.js
+- styles.css
+- README.md
 
-O que mudou:
-- Lista de aulas em cartões escuros com destaque e estados de conclusão.
-- Conteúdo didático aprofundado nas aulas existentes.
-- Bitcoin do Zero ampliado para 11 aulas, com os pilares de oferta e demanda, gráficos e candles, tendências, suportes e resistências, estratégia de compras, metas, controle de perdas, taxas e segurança.
-- Avaliação final do Bitcoin do Zero ampliada; aprovação calculada em 80% da prova.
-- Duração dos cursos calculada a partir dos minutos de cada aula.
-- Catálogo organizado em três categorias: Bitcoin; Tecnologia e Segurança; Economia e Finanças.
-- Identidade visual com detalhes inspirados no Bitcoin.
-- Configurações de tema escuro/claro e cor de destaque (dourado, azul, verde e roxo), salvas no navegador.
-- Progresso dos cursos continua usando a chave academy085_progress_v1; não foi apagado nem renomeado.
+PRINCIPAIS MELHORIAS
+- Conteúdo ampliado nas 35 aulas, incluindo estudos de caso e aplicação prática.
+- Cada aula agora possui avaliação individual com 5 questões.
+- Aprovação nas avaliações das aulas: 4 de 5 respostas corretas.
+- Provas finais dos cursos mantidas, com aprovação mínima de 80%.
+- Minutagem recalculada pelo conteúdo real: palavras / 120 palavras por minuto, somadas a uma estimativa para avaliação e prática.
+- Interface das aulas e avaliações refinada.
+- Certificado preto e dourado inspirado na referência enviada, com nome, curso, data, resultado e identificador local.
+- Impressão/PDF do certificado ajustada para paisagem.
+- Chave de progresso academy085_progress_v1 preservada.
+- IDs dos cursos e ordem das aulas preservados.
 
-COMO ATUALIZAR PELO ANDROID/GITHUB:
-1. Baixe e extraia este ZIP.
-2. No repositório GitHub, abra a pasta onde ficam os arquivos atuais.
-3. Envie index.html, styles.css e app.js para essa mesma pasta, mantendo exatamente esses nomes.
-4. Confirme a substituição dos arquivos e faça o commit.
-5. Aguarde o GitHub Pages atualizar e recarregue o site.
+IMPORTANTE SOBRE CERTIFICADOS
+O identificador é gerado localmente e salvo no navegador. Ainda não há validação pública independente, assinatura digital ou registro central. Não é um certificado autenticado por autoridade externa.
 
-IMPORTANTE:
-- Faça uma cópia dos arquivos atuais antes de substituir.
-- O LEIA-ME.txt é apenas informativo; não precisa ser enviado ao site.
-- As preferências de aparência ficam salvas no navegador. O progresso dos cursos usa a chave antiga e é mantido.
-- A atualização foi validada por verificações estáticas e de sintaxe. Não foi publicada no GitHub Pages nem testada em todos os navegadores/dispositivos.
+IMPORTANTE SOBRE PROGRESSO
+O progresso continua salvo no localStorage. Não sincroniza entre dispositivos e pode ser perdido se os dados do navegador forem apagados.
+
+COMO PUBLICAR
+1. Faça backup dos arquivos atuais.
+2. Extraia o ZIP.
+3. Substitua index.html, app.js, styles.css e README.md na pasta atual do site no GitHub.
+4. Faça commit e aguarde o GitHub Pages atualizar.
+
+VALIDAÇÃO
+- JavaScript passou em node --check.
+- IDs do HTML verificados sem duplicatas.
+- 5 cursos, 35 aulas e 175 questões individuais conferidos por script.
+- Não foi publicado nem testado em todos os navegadores.
