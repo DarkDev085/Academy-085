@@ -1,7 +1,48 @@
-const APP_VERSION = '1.0 V6.66';
+const APP_VERSION = '1.0 V6.98';
 const APP_UPDATED = '30/12/2026';
 const makeLesson = (title, minutes, intro, sections, takeaway, quiz) => ({title, minutes, intro, sections, takeaway, quiz});
 const q = (question, options, answer, explanation) => ({question, options, answer, explanation});
+
+// Conteúdo adicional da etapa acadêmica. Cada nova aula recebe 11 questões
+// contextualizadas a partir dos objetivos, riscos e aplicações descritos nela.
+function buildAcademicQuiz(data) {
+  const prompts = [
+    [`Qual descrição representa melhor ${data.focus}?`, data.principle, 'Uma regra sem relação com o objetivo da atividade.', 'Uma promessa de resultado garantido.'],
+    [`Qual é o principal objetivo de estudar ${data.focus}?`, data.purpose, 'Memorizar termos sem compreender seu uso.', 'Evitar qualquer análise ou validação.'],
+    [`Em uma situação prática, qual ação faz mais sentido?`, data.application, 'Agir sem observar o contexto.', 'Escolher a opção mais rápida mesmo sem verificar.'],
+    [`Qual erro deve ser evitado ao trabalhar com esse tema?`, data.misconception, 'Documentar decisões e revisar resultados.', 'Comparar alternativas antes de decidir.'],
+    [`Que evidência ajuda a avaliar se a prática está funcionando?`, data.measure, 'Apenas a impressão inicial de quem executou.', 'A quantidade de ferramentas utilizadas.'],
+    [`Qual hábito fortalece a qualidade do trabalho?`, data.practice, 'Ignorar falhas pequenas até que se acumulem.', 'Mudar o objetivo sempre que surgir dificuldade.'],
+    [`Por que é importante considerar riscos em ${data.focus}?`, data.risk, 'Porque toda atividade deve ser evitada.', 'Porque riscos desaparecem quando há planejamento.'],
+    [`Qual abordagem tende a produzir decisões melhores?`, data.tradeoff, 'Adotar uma solução sem comparar custos e benefícios.', 'Escolher sempre a alternativa mais complexa.'],
+    [`O que deve acontecer antes de considerar a tarefa concluída?`, data.validation, 'Publicar imediatamente sem revisão.', 'Apagar registros para não encontrar problemas.'],
+    [`Qual comportamento demonstra pensamento crítico?`, data.critical, 'Aceitar a primeira explicação sem conferir.', 'Confundir popularidade com comprovação.'],
+    [`Qual síntese resume a aprendizagem desta aula?`, data.takeaway, 'Uma técnica isolada resolve todos os cenários.', 'O resultado importa mais que segurança e contexto.']
+  ];
+  return prompts.map(([question, correct, wrongA, wrongB], index) => {
+    const answer = [1, 0, 2][index % 3];
+    const options = answer === 0 ? [correct, wrongA, wrongB]
+      : answer === 1 ? [wrongA, correct, wrongB]
+      : [wrongA, wrongB, correct];
+    return q(question, options, answer, `A resposta correta é: ${correct} ${data.explanation}`);
+  });
+}
+function makeAcademicLesson(data) {
+  return makeLesson(data.title, data.minutes, data.intro, data.sections, data.takeaway, buildAcademicQuiz(data));
+}
+function makeAcademicExam(lessons) {
+  return lessons.slice(0, 4).map((lesson, index) => {
+    const quizItem = lesson.quiz[index * 2];
+    return q(`Avaliação integradora — ${quizItem.question}`, quizItem.options, quizItem.answer, quizItem.explanation);
+  }).concat(lessons.slice(0, 4).map((lesson, index) => {
+    const quizItem = lesson.quiz[index * 2 + 1];
+    return q(`Aplicação integrada — ${quizItem.question}`, quizItem.options, quizItem.answer, quizItem.explanation);
+  })).concat([
+    q('Ao planejar um projeto, o que deve orientar a escolha da solução?', ['Objetivo, contexto, riscos e critérios de validação', 'A quantidade de efeitos visuais', 'A ferramenta mais popular, sem análise'], 0, 'Uma solução deve ser adequada ao problema e avaliada por critérios explícitos.'),
+    q('Quando um resultado não sai como esperado, qual é a melhor atitude?', ['Investigar evidências, registrar a falha e ajustar com segurança', 'Apagar tudo e repetir sem analisar', 'Atribuir a falha automaticamente ao usuário'], 0, 'Análise de causa e revisão controlada ajudam a evitar que o mesmo erro se repita.'),
+    q('Qual prática deve acompanhar qualquer entrega?', ['Revisão, documentação essencial e teste', 'Publicação sem teste', 'Ocultar limitações conhecidas'], 0, 'Uma entrega responsável inclui verificação e comunicação de limitações.')
+  ]);
+}
 
 const courses = [
 {
@@ -70,8 +111,39 @@ const courses = [
  ],
  exam:[q('Mapa financeiro registra...', ['Renda e despesas','Somente investimentos','Somente desejos'],0),q('Orçamento é...', ['Plano de uso do dinheiro','Garantia de renda','Uma dívida'],0),q('Reserva prioriza...', ['Liquidez e segurança','Risco máximo','Prazo bloqueado'],0),q('Juros compostos incidem...', ['Sobre juros acumulados também','Nunca sobre juros','Só sobre impostos'],0),q('Parcela baixa pode esconder...', ['Custo total elevado','Ausência de dívida','Lucro'],0),q('Inflação é...', ['Aumento generalizado de preços','Queda de um ativo','Aumento de renda'],0),q('Juro real considera...', ['Inflação','Corretora','Volume'],0),q('Diversificação ajuda a...', ['Reduzir concentração','Garantir retorno','Eliminar risco'],0),q('Alto retorno sem risco é...', ['Sinal de alerta','Garantia','Regra'],0),q('Antes de investir, entenda...', ['Risco, prazo e custos','Só a propaganda','Só o preço de ontem'],0)]
 }
+  ,{
+    id:'programacao-fundamentos', title:'Programação e Lógica', category:'TECNOLOGIA · DESENVOLVIMENTO', level:'INICIANTE', duration:'1h40', color:'blue', faculty:'technology', description:'Aprenda a decompor problemas, trabalhar com variáveis, condições, repetições e funções. Uma base prática para criar software e jogos.',
+    lessons:[
+      makeAcademicLesson({title:'Pensamento computacional',minutes:13,intro:'Programar começa antes de escrever código: é preciso entender o problema, identificar entradas e saídas e dividir o trabalho em etapas menores.',sections:[['Decomposição','Separe um problema grande em tarefas menores, com objetivos observáveis. Isso facilita testar cada parte e localizar erros.'],['Padrões e abstração','Procure comportamentos que se repetem e concentre-se nas informações relevantes. Abstrair não é ignorar detalhes importantes: é escolher o nível certo de detalhe.'],['Algoritmos','Um algoritmo descreve uma sequência finita e organizada de passos. Ele pode ser escrito em linguagem natural, pseudocódigo ou fluxograma antes de virar programa.']],takeaway:'Entenda o problema, divida-o em etapas e defina como saber se cada etapa funcionou.',focus:'pensamento computacional',principle:'decompor problemas, reconhecer padrões e descrever passos verificáveis',purpose:'transformar uma necessidade em etapas menores que possam ser testadas',application:'identificar entradas, resultado esperado e passos intermediários antes de codificar',misconception:'começar a digitar código sem entender o resultado esperado',measure:'casos de teste que cobrem entradas e resultados relevantes',practice:'escrever o algoritmo em pseudocódigo e testar com exemplos simples',risk:'uma premissa errada pode se espalhar por todas as etapas seguintes',tradeoff:'priorizar uma solução simples que resolva o problema sem criar complexidade desnecessária',validation:'simular o algoritmo com exemplos comuns e casos de borda',critical:'questionar premissas e conferir se os passos realmente levam ao resultado',explanation:'O método reduz ambiguidades e torna o raciocínio mais fácil de revisar.'}),
+      makeAcademicLesson({title:'Variáveis, tipos e expressões',minutes:14,intro:'Variáveis representam valores usados durante a execução. Tipos ajudam a definir quais operações fazem sentido e evitam misturar dados incompatíveis.',sections:[['Armazenamento','Uma variável associa um nome a um valor. O nome deve comunicar seu papel e o escopo deve ser o menor possível.'],['Tipos de dados','Números, textos e valores booleanos representam informações diferentes. Conversões devem ser explícitas quando houver risco de interpretação incorreta.'],['Expressões','Operadores combinam valores e produzem resultados. Precedência, arredondamento e validação de entradas podem alterar o comportamento do programa.']],takeaway:'Dê nomes claros, respeite os tipos e valide os dados antes de usá-los.',focus:'variáveis e tipos',principle:'representar dados com nomes claros e tipos compatíveis',purpose:'armazenar e transformar informações de forma previsível',application:'validar se a entrada é do tipo esperado antes de executar um cálculo',misconception:'tratar texto, número e valor lógico como se fossem intercambiáveis',measure:'testes com valores válidos, inválidos, vazios e limites',practice:'usar nomes descritivos e evitar variáveis globais sem necessidade',risk:'dados inválidos podem causar resultados incorretos ou falhas',tradeoff:'escolher a representação mais simples que preserve precisão e significado',validation:'conferir tipo, faixa e formato antes de calcular',critical:'perguntar de onde veio o dado e se ele pode ser confiável',explanation:'A qualidade dos dados influencia diretamente a confiabilidade do programa.'}),
+      makeAcademicLesson({title:'Condições e repetição',minutes:15,intro:'Condições permitem escolher caminhos. Laços repetem instruções enquanto uma condição ou uma coleção indicar que ainda há trabalho.',sections:[['Decisões','Estruturas condicionais expressam regras como se/então/senão. Condições precisam ser claras e cobrir os cenários relevantes.'],['Laços','Repetições evitam copiar o mesmo código. Todo laço precisa de uma condição de parada ou de uma coleção finita para percorrer.'],['Casos de borda','Entradas vazias, limites e estados inesperados merecem testes próprios. Um laço sem saída pode travar a aplicação.']],takeaway:'Condições devem cobrir os cenários e repetições precisam de uma parada segura.',focus:'condições e laços',principle:'controlar o fluxo com regras explícitas e condições de parada',purpose:'executar caminhos diferentes ou repetir tarefas sem duplicar código',application:'definir o que acontece para entrada válida, inválida e ausente',misconception:'criar um laço sem atualizar a condição que permite encerrá-lo',measure:'testes para cada ramo e confirmação de que o laço termina',practice:'usar nomes claros para condições e limitar repetições quando possível',risk:'um caminho não tratado ou laço infinito pode interromper o programa',tradeoff:'evitar estruturas excessivamente aninhadas quando uma solução mais legível existe',validation:'testar valores no limite e verificar todos os caminhos',critical:'procurar cenários que não foram cobertos pela condição principal',explanation:'Controle de fluxo bem definido torna o comportamento previsível.'}),
+      makeAcademicLesson({title:'Funções, organização e depuração',minutes:16,intro:'Funções agrupam responsabilidades e permitem reutilizar lógica. Depuração é o processo de localizar a causa de um comportamento incorreto, não apenas esconder o sintoma.',sections:[['Responsabilidade única','Uma função deve ter propósito compreensível e entradas e saídas bem definidas. Funções menores facilitam testes e manutenção.'],['Parâmetros e retorno','Parâmetros recebem dados e o retorno comunica o resultado. Efeitos colaterais devem ser controlados e documentados.'],['Depuração','Reproduza o erro, reduza o caso, observe valores e altere uma coisa por vez. Depois, crie um teste para impedir regressões.']],takeaway:'Organize por responsabilidade, reproduza o erro e teste a correção.',focus:'funções e depuração',principle:'separar responsabilidades e investigar causas reproduzíveis',purpose:'reutilizar lógica e facilitar manutenção e testes',application:'isolar a função que falha e reproduzir o problema com uma entrada pequena',misconception:'corrigir apenas o sintoma sem descobrir a origem',measure:'testes repetíveis que falham antes e passam depois da correção',practice:'manter funções curtas, nomes claros e alterações pequenas',risk:'dependências escondidas e efeitos colaterais dificultam prever mudanças',tradeoff:'reutilizar lógica sem criar abstrações desnecessárias',validation:'executar testes relacionados e verificar se outras partes continuam funcionando',critical:'comparar o comportamento observado com o esperado e coletar evidências',explanation:'Depuração disciplinada reduz regressões e melhora a manutenção.'})
+    ], exam:[]
+  },
+  {
+    id:'seguranca-digital', title:'Segurança Digital e Privacidade', category:'TECNOLOGIA · PROTEÇÃO', level:'INICIANTE', duration:'1h35', color:'blue', faculty:'technology', description:'Aprenda a proteger contas, dispositivos e informações pessoais, reconhecer golpes e adotar hábitos seguros no dia a dia digital.',
+    lessons:[
+      makeAcademicLesson({title:'Identidade, contas e autenticação',minutes:14,intro:'Contas digitais concentram dados e acesso a serviços. Proteger a identidade exige senhas únicas, autenticação adicional e atenção a sessões abertas.',sections:[['Senhas únicas','Reutilizar senhas permite que uma falha em um serviço afete outros. Um gerenciador confiável ajuda a criar e guardar senhas diferentes.'],['Autenticação multifator','Um segundo fator reduz o risco de acesso indevido quando a senha vaza. Aplicativos autenticadores e chaves de segurança são opções mais fortes que códigos enviados por SMS em muitos cenários.'],['Sessões e recuperação','Revise dispositivos conectados, encerre sessões desconhecidas e mantenha métodos de recuperação atualizados. Códigos de recuperação devem ficar guardados fora da conta protegida.']],takeaway:'Use senhas exclusivas, autenticação multifator e revise sessões e recuperação.',focus:'proteção de contas',principle:'combinar credenciais exclusivas, fatores adicionais e controle de sessões',purpose:'reduzir a chance de invasão e limitar danos quando uma credencial é exposta',application:'trocar uma senha reutilizada, ativar MFA e revisar dispositivos conectados',misconception:'usar a mesma senha em vários serviços por ser mais fácil lembrar',measure:'verificar MFA ativo, sessões reconhecidas e métodos de recuperação válidos',practice:'usar gerenciador de senhas e guardar códigos de recuperação em local seguro',risk:'uma senha vazada pode abrir acesso a vários serviços quando é reutilizada',tradeoff:'equilibrar conveniência com fatores de autenticação resistentes a phishing',validation:'testar a recuperação e confirmar que sessões desconhecidas foram encerradas',critical:'conferir alertas de acesso e não confiar apenas no nome exibido do serviço',explanation:'Camadas independentes de proteção dificultam o acesso indevido.'}),
+      makeAcademicLesson({title:'Phishing, engenharia social e golpes',minutes:15,intro:'Muitos ataques exploram urgência, medo, curiosidade ou confiança. A aparência de uma mensagem não prova que ela veio de quem afirma ser.',sections:[['Sinais de alerta','Links inesperados, pedidos de senha, pressão por urgência, anexos não solicitados e ofertas boas demais merecem verificação independente.'],['Falsificação','Remetentes e páginas podem imitar marcas conhecidas. Confira o domínio completo e acesse serviços digitando o endereço conhecido ou usando um favorito confiável.'],['Resposta a incidentes','Se informou credenciais, altere a senha por um canal oficial, encerre sessões e avise o serviço. Se houve pagamento, contate a instituição financeira imediatamente.']],takeaway:'Desconfie da urgência, verifique por outro canal e nunca entregue códigos de acesso.',focus:'engenharia social',principle:'manipular decisões por confiança, urgência ou medo',purpose:'reconhecer tentativas de obter dados, dinheiro ou acesso por engano',application:'interromper a interação e confirmar a solicitação por um canal independente',misconception:'acreditar que logotipo, foto ou nome conhecido comprovam autenticidade',measure:'verificar domínio, contexto do pedido e confirmação por canal oficial',practice:'não abrir anexos inesperados e não compartilhar códigos de autenticação',risk:'a vítima pode entregar acesso mesmo sem instalar qualquer programa',tradeoff:'perder alguns minutos verificando é preferível a agir sob pressão',validation:'acessar o serviço pelo endereço digitado manualmente e revisar alertas de conta',critical:'questionar por que alguém precisa daquela informação e por que há tanta urgência',explanation:'A verificação independente quebra a pressão usada pelo golpe.'}),
+      makeAcademicLesson({title:'Dispositivos, atualizações e backups',minutes:14,intro:'A segurança depende também do dispositivo e dos dados armazenados. Atualizações corrigem vulnerabilidades; backups ajudam a recuperar informações após falhas ou incidentes.',sections:[['Atualizações','Sistema, navegador e aplicativos devem receber correções de fontes oficiais. Adiar atualizações por muito tempo mantém falhas conhecidas expostas.'],['Permissões','Instale apenas o necessário e revise permissões de câmera, microfone, localização e arquivos. Aplicativos devem ter acesso compatível com sua função.'],['Backups','Mantenha cópias importantes e teste a restauração. Uma cópia conectada permanentemente pode ser afetada pelo mesmo incidente que atinge o dispositivo original.']],takeaway:'Atualize por fontes oficiais, limite permissões e teste backups.',focus:'higiene digital',principle:'reduzir exposição, corrigir falhas e manter cópias recuperáveis',purpose:'diminuir a superfície de ataque e preservar dados importantes',application:'instalar atualizações oficiais, revisar permissões e testar a restauração de um backup',misconception:'acreditar que antivírus substitui atualizações e hábitos seguros',measure:'conferir atualização, permissões concedidas e sucesso de restauração',practice:'manter backup separado e atualizar aplicativos por canais oficiais',risk:'falhas conhecidas e cópias únicas podem resultar em perda ou exposição de dados',tradeoff:'conceder apenas permissões necessárias mesmo que isso limite recursos acessórios',validation:'restaurar uma amostra do backup e confirmar integridade dos arquivos',critical:'verificar origem do instalador e necessidade real de cada permissão',explanation:'Prevenção e capacidade de recuperação são partes complementares da segurança.'}),
+      makeAcademicLesson({title:'Privacidade e dados pessoais',minutes:15,intro:'Privacidade envolve decidir quais dados compartilhar, com quem, para qual finalidade e por quanto tempo. Configurações e hábitos reduzem exposição, mas não eliminam todo risco.',sections:[['Minimização','Compartilhe apenas o necessário. Informações aparentemente simples podem ser combinadas para identificar pessoas ou responder perguntas de segurança.'],['Configurações','Revise visibilidade de perfis, permissões de aplicativos e opções de publicidade. Entenda que configurações variam conforme serviço e versão.'],['Direitos e limites','Leia políticas relevantes e procure opções de acesso, correção ou exclusão quando disponíveis. Uma exclusão solicitada pode ter limites legais e técnicos.']],takeaway:'Compartilhe menos, revise permissões e entenda como seus dados são usados.',focus:'privacidade digital',principle:'limitar coleta e compartilhamento ao necessário para uma finalidade clara',purpose:'reduzir exposição e manter controle informado sobre dados pessoais',application:'remover informações públicas desnecessárias e revisar permissões de aplicativos',misconception:'supor que tudo que foi publicado pode ser apagado completamente depois',measure:'inventariar dados compartilhados e conferir configurações de visibilidade',practice:'usar perfis mínimos e evitar publicar dados sensíveis ou rotinas detalhadas',risk:'dados combinados podem facilitar fraude, perseguição ou roubo de identidade',tradeoff:'fornecer apenas o necessário em troca de um serviço cuja finalidade seja compreendida',validation:'revisar periodicamente o que está público e quais aplicativos mantêm acesso',critical:'perguntar quem recebe os dados, por que precisa deles e por quanto tempo os guarda',explanation:'Privacidade é gestão contínua de exposição e finalidade.'})
+    ], exam:[]
+  },
+  {
+    id:'empreendedorismo-digital', title:'Empreendedorismo e Projetos Digitais', category:'ECONOMIA · NEGÓCIOS', level:'INICIANTE', duration:'1h40', color:'gold', faculty:'economy', description:'Transforme uma ideia em projeto: identifique problemas reais, valide hipóteses, planeje custos e acompanhe resultados sem promessas mágicas.',
+    lessons:[
+      makeAcademicLesson({title:'Problema, público e proposta de valor',minutes:14,intro:'Um projeto útil começa com um problema específico e um público identificável. Uma ideia interessante ainda precisa demonstrar que resolve uma necessidade real.',sections:[['Problema observável','Descreva a dificuldade do público sem presumir a solução. Conversas e observações ajudam a separar fatos de opiniões.'],['Público','Defina quem enfrenta o problema, em qual contexto e com que frequência. Tentar atender todo mundo costuma dificultar decisões.'],['Proposta de valor','Explique qual benefício o projeto oferece e por que alguém escolheria essa solução. A promessa deve ser específica e possível de testar.']],takeaway:'Defina um público e um problema observável antes de construir a solução.',focus:'proposta de valor',principle:'resolver uma necessidade específica de um público definido',purpose:'explicar por que a solução é útil e para quem',application:'entrevistar pessoas do público e comparar relatos com o problema proposto',misconception:'confundir gostar da ideia com provar que existe demanda',measure:'frequência do problema, disposição de testar e evidências de uso',practice:'escrever uma hipótese clara e validá-la com pessoas reais',risk:'construir algo sem demanda consome tempo e recursos sem gerar utilidade',tradeoff:'começar com um público menor para aprender antes de ampliar o escopo',validation:'comparar a hipótese inicial com dados e feedback observável',critical:'procurar evidências que possam contrariar a ideia, não apenas confirmá-la',explanation:'Validação reduz incerteza antes de investir muito na construção.'}),
+      makeAcademicLesson({title:'Planejamento, escopo e execução',minutes:15,intro:'Planejamento transforma objetivos em entregas, prazos e responsabilidades. Um escopo controlado ajuda a terminar uma primeira versão e aprender com seu uso.',sections:[['Objetivo e entregas','Defina um resultado observável e divida-o em entregas pequenas. Cada etapa deve ter critério de conclusão.'],['Prioridades','Separe o essencial do desejável. Recursos limitados exigem escolhas explícitas e revisão de prioridades.'],['Riscos e mudanças','Registre dependências, incertezas e riscos. Mudanças de escopo devem considerar impacto em prazo, custo e qualidade.']],takeaway:'Planeje entregas pequenas, critérios claros e mudanças controladas.',focus:'planejamento de projetos',principle:'organizar objetivos em entregas verificáveis e prioridades explícitas',purpose:'coordenar tempo, recursos e expectativas',application:'definir a menor entrega útil e os critérios para considerá-la pronta',misconception:'adicionar funções continuamente sem revisar prazo e capacidade',measure:'acompanhar entregas concluídas, bloqueios e desvios de escopo',practice:'revisar prioridades e registrar decisões importantes',risk:'escopo indefinido aumenta atrasos e reduz a qualidade',tradeoff:'entregar uma versão pequena e útil antes de ampliar funcionalidades',validation:'demonstrar a entrega e verificar se atende ao critério combinado',critical:'questionar se cada tarefa contribui para o objetivo principal',explanation:'Escopo e critérios claros tornam o progresso mensurável.'}),
+      makeAcademicLesson({title:'Custos, preço e sustentabilidade',minutes:16,intro:'Um projeto precisa compreender custos e fontes de receita. Preço, faturamento e lucro são conceitos diferentes, e uma operação pode vender muito e ainda perder dinheiro.',sections:[['Custos','Separe custos fixos, variáveis e investimentos iniciais. Inclua taxas, manutenção, suporte e tempo de trabalho quando fizer sentido.'],['Preço e margem','Preço considera valor percebido, custos, alternativas e estratégia. Margem não é o mesmo que faturamento.'],['Fluxo de caixa','Acompanhe quando o dinheiro entra e sai. Atrasos de recebimento podem criar dificuldades mesmo quando há vendas registradas.']],takeaway:'Calcule custos completos e acompanhe caixa, margem e sustentabilidade.',focus:'gestão financeira de projetos',principle:'entender custos, receitas, margem e momento dos fluxos financeiros',purpose:'avaliar se o projeto consegue se sustentar ao longo do tempo',application:'montar uma estimativa de custos e comparar com receitas realistas',misconception:'tratar faturamento como lucro disponível',measure:'margem, custos recorrentes, caixa e ponto de equilíbrio estimado',practice:'registrar despesas e revisar estimativas com dados reais',risk:'subestimar custos e prazos pode comprometer a continuidade do projeto',tradeoff:'crescer em ritmo compatível com caixa e capacidade operacional',validation:'comparar previsão com resultado real e explicar diferenças',critical:'testar cenários conservadores em vez de depender da melhor hipótese',explanation:'Sustentabilidade depende de números completos e acompanhamento contínuo.'}),
+      makeAcademicLesson({title:'Métricas, feedback e melhoria contínua',minutes:15,intro:'Métricas ajudam a entender o comportamento do projeto, mas precisam responder a perguntas claras. Números isolados podem incentivar decisões ruins.',sections:[['Métrica útil','Escolha indicadores ligados ao objetivo, como ativação, retenção, conclusão ou satisfação, conforme o tipo de projeto.'],['Feedback','Combine dados quantitativos com relatos. Um número mostra o que aconteceu; conversas podem ajudar a entender por quê.'],['Experimentos','Mude uma variável por vez quando possível, defina hipótese e critério de sucesso e registre o resultado, inclusive quando a hipótese falhar.']],takeaway:'Meça o que importa, ouça usuários e transforme resultados em melhorias testáveis.',focus:'métricas e melhoria contínua',principle:'usar indicadores ligados a objetivos e testar mudanças com método',purpose:'aprender com o uso real e priorizar melhorias',application:'definir uma hipótese, indicador e período antes de alterar uma funcionalidade',misconception:'perseguir números de vaidade que não representam valor entregue',measure:'indicadores de comportamento, qualidade e satisfação coerentes com o objetivo',practice:'registrar feedback e comparar resultados antes e depois de uma mudança',risk:'métrica mal escolhida pode incentivar comportamento que prejudica usuários',tradeoff:'acompanhar poucos indicadores úteis em vez de coletar dados sem propósito',validation:'verificar se a mudança melhorou o indicador sem piorar outros aspectos importantes',critical:'considerar vieses, tamanho da amostra e explicações alternativas',explanation:'Melhoria contínua depende de hipóteses verificáveis e leitura cuidadosa dos dados.'})
+    ], exam:[]
+  }
 ];
 
+// Provas integradoras das novas formações.
+for (const course of courses.filter(item => ['programacao-fundamentos','seguranca-digital','empreendedorismo-digital'].includes(item.id))) {
+  course.exam = makeAcademicExam(course.lessons);
+}
 
 // Complementos didáticos: exemplos e contexto prático sem alterar a ordem das aulas ou os quizzes.
 const lessonDeepening = {
@@ -252,6 +324,10 @@ courses.forEach(course => course.lessons.forEach(lesson => {
   lesson.minutes = lesson.readingMinutes + lesson.quizMinutes + 2;
 }));
 
+for (const course of courses.filter(item => ['programacao-fundamentos','seguranca-digital','empreendedorismo-digital'].includes(item.id))) {
+  course.lessons.forEach(lesson => { lesson.quiz = lesson.quiz.slice(0, 11); });
+}
+
 courses.forEach(course => {
   const extraQuestions = courseExamExtensions[course.id] || [];
   course.exam.push(...extraQuestions);
@@ -263,14 +339,17 @@ courses.forEach(course => {
 const COURSE_GROUPS = {
   bitcoin: { label: 'Bitcoin', description: 'Fundamentos, mercado e estratégia responsável.' },
   technology: { label: 'Tecnologia e Segurança', description: 'Blockchain, custódia, proteção e aplicações digitais.' },
-  economy: { label: 'Economia e Finanças', description: 'Organização financeira e decisões econômicas do dia a dia.' }
+  economy: { label: 'Economia e Gestão', description: 'Organização financeira, projetos e decisões econômicas.' }
 };
 const COURSE_GROUP_BY_ID = {
   'bitcoin-zero': 'bitcoin',
   'mercado-analise': 'bitcoin',
   'estrategia-seguranca': 'technology',
   'blockchain-web3': 'technology',
-  'financas-pessoais': 'economy'
+  'financas-pessoais': 'economy',
+  'programacao-fundamentos': 'technology',
+  'seguranca-digital': 'technology',
+  'empreendedorismo-digital': 'economy'
 };
 
 // Módulos organizam as aulas existentes. Os índices e a ordem original são preservados
@@ -299,6 +378,18 @@ const COURSE_MODULES = {
   'financas-pessoais': [
     { start: 0, end: 2, title: 'Organização financeira', description: 'Diagnóstico, orçamento, reserva e objetivos.' },
     { start: 3, end: 5, title: 'Decisões financeiras', description: 'Dívidas, inflação, risco e diversificação.' }
+  ],
+  'programacao-fundamentos': [
+    { start: 0, end: 1, title: 'Fundamentos de lógica', description: 'Problemas, dados e expressões.' },
+    { start: 2, end: 3, title: 'Controle e organização', description: 'Fluxo, funções e depuração.' }
+  ],
+  'seguranca-digital': [
+    { start: 0, end: 1, title: 'Contas e ameaças', description: 'Autenticação e engenharia social.' },
+    { start: 2, end: 3, title: 'Proteção e privacidade', description: 'Dispositivos, backups e dados pessoais.' }
+  ],
+  'empreendedorismo-digital': [
+    { start: 0, end: 1, title: 'Ideia e execução', description: 'Problema, público, planejamento e escopo.' },
+    { start: 2, end: 3, title: 'Gestão e evolução', description: 'Custos, métricas e melhoria contínua.' }
   ]
 };
 let activeCatalogFilter = 'all';
@@ -404,6 +495,24 @@ const $=id=>document.getElementById(id);
 function hideAll(){['catalog','course-view','lesson-view','quiz-view','exam-view','certificate-view','settings-view','tools-view','dashboard'].forEach(id=>$(id).classList.add('hidden'));$('home-hero').classList.add('hidden')}
 function showHome(){currentView='home';hideAll();$('catalog').classList.remove('hidden');$('home-hero').classList.remove('hidden');$('dashboard').classList.remove('hidden');renderCatalog();renderDashboard();scrollTop()}
 function scrollTop(){window.scrollTo({top:0,behavior:'smooth'})}
+function renderFaculties(){
+  const host=$('faculty-grid');
+  if(!host)return;
+  const facultyStats={
+    bitcoin:{icon:'₿',title:'Faculdade de Bitcoin e Mercados',copy:'Dinheiro digital, leitura de mercado e estratégia responsável.',filter:'bitcoin'},
+    technology:{icon:'⌘',title:'Faculdade de Tecnologia e Inovação',copy:'Desenvolvimento, segurança digital, blockchain e criação de soluções.',filter:'technology'},
+    economy:{icon:'▤',title:'Faculdade de Economia e Gestão',copy:'Finanças pessoais, projetos digitais e decisões sustentáveis.',filter:'economy'}
+  };
+  host.replaceChildren();
+  Object.entries(facultyStats).forEach(([key,faculty])=>{
+    const related=courses.filter(course=>COURSE_GROUP_BY_ID[course.id]===key);
+    const card=document.createElement('article');card.className='faculty-card';
+    card.innerHTML=`<div class="faculty-symbol">${faculty.icon}</div><div class="eyebrow">UNIDADE ACADÊMICA</div><h3>${faculty.title}</h3><p>${faculty.copy}</p><div class="faculty-meta"><strong>${related.length} cursos</strong><span>${related.reduce((sum,course)=>sum+course.lessons.length,0)} aulas</span></div><button type="button" class="button button-ghost">Explorar faculdade ↗</button>`;
+    card.querySelector('button').addEventListener('click',()=>{activeCatalogFilter=faculty.filter;renderCatalog();$('catalog').scrollIntoView({behavior:'smooth'});});
+    host.appendChild(card);
+  });
+}
+
 function renderCatalog(){
   const grid=$('course-grid');
   if(!grid){console.error('Elemento #course-grid não encontrado. Confira o index.html.');return;}
@@ -516,6 +625,7 @@ document.querySelectorAll('[data-catalog-filter]').forEach(button => {
 
 
 function renderDashboard(){
+ renderFaculties();
  const totalLessons=courses.reduce((n,c)=>n+c.lessons.length,0);
  const done=courses.reduce((n,c)=>n+courseState(c.id).completed.length,0);
  const passed=courses.filter(c=>courseState(c.id).passed).length;
@@ -549,6 +659,8 @@ function applyAppVersion(){
   document.querySelectorAll('[data-app-updated]').forEach(node=>{node.textContent=APP_UPDATED;});
   const meta=document.querySelector('meta[name="application-version"]');if(meta)meta.content=APP_VERSION;
   document.title=`Academy 085 — ${APP_VERSION}`;
+  const courseCount=document.querySelector('[data-course-count]');if(courseCount)courseCount.textContent=String(courses.length).padStart(2,'0');
+  const lessonCount=document.querySelector('[data-lesson-count]');if(lessonCount)lessonCount.textContent=String(courses.reduce((sum,course)=>sum+course.lessons.length,0));
 }
 
 applyAppVersion();

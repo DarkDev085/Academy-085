@@ -1,36 +1,42 @@
-ACADEMY 085 — VERSÃO 1.0 V6.66
+ACADEMY 085 — VERSÃO 1.0 V6.98
 Atualizado em 30/12/2026
 
 ARQUIVOS
-A pasta contém somente os arquivos necessários para publicar a plataforma: index.html, app.js, styles.css e este LEIA-ME.txt. Não há README.md nesta entrega.
+Esta entrega contém somente os quatro arquivos necessários: index.html, app.js, styles.css e LEIA-ME.txt. Não há README.md.
 
 COMO ATUALIZAR
 1. Faça uma cópia de segurança da versão publicada.
 2. Substitua index.html, app.js e styles.css pelos arquivos desta pasta na raiz do repositório.
 3. Mantenha o LEIA-ME.txt como guia do projeto.
-4. Faça commit e aguarde a atualização do GitHub Pages.
+4. Faça commit e aguarde a publicação do GitHub Pages.
 
-O QUE ENTROU NA V6.66
-- Mantém os cinco cursos, as 35 aulas, a ordem, os IDs e os módulos da V6.33.
-- Acrescenta uma questão de aplicação prática específica a cada aula.
-- Amplia as provas finais com cinco questões situacionais por curso.
-- Mantém aprovação com nota mínima de 80%, calculada conforme a quantidade de questões.
-- Registra localmente tentativas, última nota e melhor nota dos testes de aula e das provas finais.
-- Exibe tentativas e melhor nota na lista de aulas.
-- Preserva o progresso anterior, favoritos, nome, anotações, preferências e certificados locais.
-- Preserva o denominador original dos certificados já emitidos antes da ampliação das provas.
-- Atualiza a identificação para 1.0 V6.66.
+O QUE ENTROU NA V6.98
+- Reorganização da experiência como um campus digital, com três faculdades/unidades acadêmicas.
+- Faculdade de Bitcoin e Mercados: mantém os cursos existentes de Bitcoin e análise de mercado.
+- Faculdade de Tecnologia e Inovação: reúne blockchain, programação e segurança digital.
+- Faculdade de Economia e Gestão: reúne educação financeira e empreendedorismo digital.
+- Adição de três cursos: Programação e Lógica; Segurança Digital e Privacidade; Empreendedorismo e Projetos Digitais.
+- Cada novo curso possui quatro aulas, módulos, conteúdo explicativo, 11 questões por aula e prova integradora.
+- Catálogo separado por faculdade, com cartões acadêmicos e navegação responsiva.
+- Dashboard e indicadores passam a considerar automaticamente os oito cursos e 47 aulas.
+- Mantém os cinco cursos originais, suas 35 aulas, ordem, IDs, questões, provas e dados locais.
+- Mantém a chave academy085_progress_v1 e academy085_preferences_v1; não exige apagar dados nem migrar o progresso antigo.
+- Mantém histórico local de tentativas, melhores notas, favoritos, anotações e preferências.
+- Mantém a identificação da versão no rodapé: 1.0 V6.98.
 - Não adiciona XP, níveis artificiais nem bloqueios novos entre cursos.
 
-CONTA, DADOS E CERTIFICADOS
-Cadastro, login, autenticação e sincronização entre dispositivos ainda não estão implementados. Não há conta online nesta versão. Progresso, tentativas, preferências e anotações ficam no localStorage do navegador e não são sincronizados. Limpar os dados do navegador pode apagá-los.
+CONTAS E CERTIFICADOS
+- A V6.98 ainda não tem cadastro/login online nem sincronização entre dispositivos.
+- Não existe autenticação de fachada. O progresso permanece salvo no localStorage deste navegador.
+- A conta online com usuário e senha, código de recuperação, sincronização e certificados verificáveis pertence à V7.00 e exigirá a API/backend configurado separadamente.
+- Certificados nesta etapa continuam sendo registros locais imprimíveis; seus códigos ainda não têm validação pública independente.
+- Não apague o banco D1 nem publique segredos no frontend. A integração do backend será feita na etapa V7.00.
 
-Os certificados continuam sendo registros locais imprimíveis. O identificador não possui verificação pública independente e não equivale a diploma, licença profissional ou credenciamento oficial.
-
-VERIFICAÇÕES DESTA ENTREGA
+VERIFICAÇÕES REALIZADAS
 - Sintaxe JavaScript validada com node --check.
+- Contagem conferida: 8 cursos, 47 aulas, 11 questões em cada aula, 113 questões de prova final.
+- IDs HTML duplicados verificados: nenhum duplicado.
+- IDs e estrutura base existentes preservados; novos cursos usam IDs próprios.
+- Compatibilidade da chave de progresso local preservada.
 - Integridade do ZIP e presença dos quatro arquivos conferidas.
-- Contagem de cursos, aulas, questões de avaliação e provas conferida no código.
-- IDs HTML duplicados e referências a elementos do JavaScript verificadas.
-- Compatibilidade do formato de progresso anterior revisada; dados antigos não são apagados nem migrados para outra chave.
-- Não foi executado teste automatizado em navegador real. Recomenda-se testar a publicação no GitHub Pages, realizar um quiz e uma prova de teste e confirmar que o progresso persiste após recarregar a página.
+- Não foi executado teste automatizado em navegador real. Recomenda-se testar no GitHub Pages, abrir os novos cursos, concluir um quiz de teste e confirmar que o progresso permanece após recarregar.

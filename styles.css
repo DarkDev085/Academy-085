@@ -204,3 +204,24 @@ body[data-theme="light"] footer{border-color:#24231f18}
 
 /* V6.66 — clareza de conta e histórico de avaliações */
 .account-status{margin-top:18px;padding:22px}.account-status h3{margin:8px 0;font:600 17px Manrope;color:var(--text)}.account-status .settings-intro{margin:0;max-width:620px}.lesson-info small{overflow-wrap:anywhere}
+
+
+/* V6.98 — campus acadêmico e faculdades */
+.faculties-section{padding:4px 0 54px}
+.faculty-intro{max-width:620px;margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.75}
+.faculty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.faculty-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:265px;padding:23px;background:linear-gradient(145deg,#191c23,#111419);border:1px solid var(--line);border-radius:11px;transition:transform .2s,border-color .2s,background .2s}
+.faculty-card:before{content:"";position:absolute;right:-45px;top:-55px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#d6ae6819,transparent 70%);pointer-events:none}
+.faculty-card:hover{transform:translateY(-3px);border-color:#80633a}
+.faculty-symbol{display:grid;place-items:center;width:46px;height:46px;margin-bottom:22px;border:1px solid #80633a66;border-radius:12px;background:#2b2419;color:var(--gold2);font:700 22px Manrope}
+.faculty-card h3{position:relative;margin:9px 0 8px;font:700 18px/1.35 Manrope;color:var(--text)}
+.faculty-card p{position:relative;margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.7}
+.faculty-meta{display:flex;gap:14px;align-items:center;margin-top:auto;padding:12px 0 15px;border-top:1px solid #ffffff12;color:#a9abb2;font-size:10px}
+.faculty-meta strong{color:var(--gold2);font-weight:700}
+.faculty-card .button{align-self:flex-start}
+.catalog{scroll-margin-top:24px}
+@media(max-width:900px){.faculty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.faculty-grid{grid-template-columns:1fr}.faculty-card{min-height:220px;padding:20px}.faculties-section{padding-bottom:38px}}
+body[data-theme="light"] .faculty-card{background:linear-gradient(145deg,#fff,#f4f1e9);border-color:#ded8ca}
+body[data-theme="light"] .faculty-card p{color:#65615a}
+body[data-theme="light"] .faculty-meta{border-color:#00000012;color:#68645d}
