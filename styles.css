@@ -201,3 +201,6 @@ body[data-theme="light"] footer{border-color:#24231f18}
 .module-heading-copy small{color:var(--muted);font-size:.76rem;line-height:1.45}
 .module-count{flex:none;color:var(--accent,#d6aa43);font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.learning-path{grid-template-columns:1fr}.module-heading{align-items:flex-start}.module-count{padding-top:14px}}
+
+/* V6.66 — clareza de conta e histórico de avaliações */
+.account-status{margin-top:18px;padding:22px}.account-status h3{margin:8px 0;font:600 17px Manrope;color:var(--text)}.account-status .settings-intro{margin:0;max-width:620px}.lesson-info small{overflow-wrap:anywhere}
