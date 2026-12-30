@@ -1,42 +1,64 @@
-ACADEMY 085 — VERSÃO 1.0 V6.98
+ACADEMY 085 — VERSÃO 1.0 V7.00
 Atualizado em 30/12/2026
 
-ARQUIVOS
-Esta entrega contém somente os quatro arquivos necessários: index.html, app.js, styles.css e LEIA-ME.txt. Não há README.md.
+ARQUIVOS DO SITE
+- index.html
+- app.js
+- styles.css
+- api-config.js
+- LEIA-ME.txt
 
-COMO ATUALIZAR
-1. Faça uma cópia de segurança da versão publicada.
-2. Substitua index.html, app.js e styles.css pelos arquivos desta pasta na raiz do repositório.
-3. Mantenha o LEIA-ME.txt como guia do projeto.
-4. Faça commit e aguarde a publicação do GitHub Pages.
+BACKEND CLOUDFLARE (PASTA worker)
+- worker/index.js: API para cadastro, login, recuperação, sincronização e certificados.
+- worker/schema.sql: tabelas necessárias no D1.
+- worker/wrangler.toml: exemplo de configuração para Wrangler; substitua os valores de exemplo.
 
-O QUE ENTROU NA V6.98
-- Reorganização da experiência como um campus digital, com três faculdades/unidades acadêmicas.
-- Faculdade de Bitcoin e Mercados: mantém os cursos existentes de Bitcoin e análise de mercado.
-- Faculdade de Tecnologia e Inovação: reúne blockchain, programação e segurança digital.
-- Faculdade de Economia e Gestão: reúne educação financeira e empreendedorismo digital.
-- Adição de três cursos: Programação e Lógica; Segurança Digital e Privacidade; Empreendedorismo e Projetos Digitais.
-- Cada novo curso possui quatro aulas, módulos, conteúdo explicativo, 11 questões por aula e prova integradora.
-- Catálogo separado por faculdade, com cartões acadêmicos e navegação responsiva.
-- Dashboard e indicadores passam a considerar automaticamente os oito cursos e 47 aulas.
-- Mantém os cinco cursos originais, suas 35 aulas, ordem, IDs, questões, provas e dados locais.
-- Mantém a chave academy085_progress_v1 e academy085_preferences_v1; não exige apagar dados nem migrar o progresso antigo.
-- Mantém histórico local de tentativas, melhores notas, favoritos, anotações e preferências.
-- Mantém a identificação da versão no rodapé: 1.0 V6.98.
-- Não adiciona XP, níveis artificiais nem bloqueios novos entre cursos.
+O QUE ENTROU
+- Conta real com nome de usuário e senha, sem exigir e-mail.
+- Senhas protegidas com PBKDF2-HMAC-SHA-256 e salt individual no Worker.
+- Sessões opacas com validade de 7 dias; a sessão do navegador fica em sessionStorage e termina ao fechar a aba.
+- Oito códigos de recuperação de uso único, mostrados somente no cadastro. Não existe recuperação por e-mail.
+- Limitação básica de tentativas por IP/rota no Worker.
+- Sincronização de progresso, aulas concluídas, notas, tentativas, favoritos, anotações e nome.
+- Mesclagem não destrutiva do progresso local e remoto: conclusões são unidas e melhores notas são preservadas.
+- Registro online de certificados e rota pública para consultar o registro pelo código.
+- Painel de conta e status de sincronização.
+- Dois novos cursos: Criação de Jogos com Roblox Studio e Luau; Inteligência Artificial e Pensamento Crítico.
+- Total do catálogo: 10 cursos e 55 aulas, com 605 questões de aula e 135 questões de prova final.
+- Mantém os oito cursos e as 47 aulas da V6.98, sem reordenar aulas existentes.
+- Sem XP, níveis artificiais, Supabase ou login fictício.
 
-CONTAS E CERTIFICADOS
-- A V6.98 ainda não tem cadastro/login online nem sincronização entre dispositivos.
-- Não existe autenticação de fachada. O progresso permanece salvo no localStorage deste navegador.
-- A conta online com usuário e senha, código de recuperação, sincronização e certificados verificáveis pertence à V7.00 e exigirá a API/backend configurado separadamente.
-- Certificados nesta etapa continuam sendo registros locais imprimíveis; seus códigos ainda não têm validação pública independente.
-- Não apague o banco D1 nem publique segredos no frontend. A integração do backend será feita na etapa V7.00.
+IMPORTANTE SOBRE A AUTENTICAÇÃO
+O frontend continua sendo hospedado no GitHub Pages. A API precisa ser publicada separadamente como Cloudflare Worker e conectada ao D1. O código do site, sozinho, não cria o banco nem publica o Worker.
 
-VERIFICAÇÕES REALIZADAS
-- Sintaxe JavaScript validada com node --check.
-- Contagem conferida: 8 cursos, 47 aulas, 11 questões em cada aula, 113 questões de prova final.
-- IDs HTML duplicados verificados: nenhum duplicado.
-- IDs e estrutura base existentes preservados; novos cursos usam IDs próprios.
-- Compatibilidade da chave de progresso local preservada.
-- Integridade do ZIP e presença dos quatro arquivos conferidas.
-- Não foi executado teste automatizado em navegador real. Recomenda-se testar no GitHub Pages, abrir os novos cursos, concluir um quiz de teste e confirmar que o progresso permanece após recarregar.
+CONFIGURAÇÃO NECESSÁRIA ANTES DE ATIVAR CONTAS
+1. No Cloudflare, abra o banco D1 existente chamado academy085-db.
+2. Execute o conteúdo de worker/schema.sql no console SQL do D1. O script usa CREATE TABLE IF NOT EXISTS e pode ser executado novamente sem apagar registros existentes.
+3. Abra o Worker academy085-api e substitua o código pelo conteúdo de worker/index.js.
+4. Confirme que existe um D1 binding com Variable name exatamente DB, apontando para academy085-db.
+5. Configure a variável de ambiente ALLOWED_ORIGIN com a origem exata do GitHub Pages, por exemplo https://SEU-USUARIO.github.io. Não inclua caminho de repositório nem barra final. Se usar domínio próprio, informe a origem desse domínio.
+6. Publique o Worker.
+7. Abra api-config.js e informe a URL HTTPS pública do Worker em ACADEMY085_API_URL. Exemplo de formato: https://academy085-api.seu-subdominio.workers.dev
+8. Publique os arquivos do site no GitHub Pages.
+9. Teste primeiro a rota raiz da API; ela deve responder com status online. Depois crie uma conta de teste e confirme a sincronização em outro navegador/dispositivo.
+
+NUNCA COLOQUE NO GITHUB
+- Senha pessoal, token administrativo, API token da Cloudflare ou qualquer secret.
+- O frontend usa somente a URL pública do Worker. A proteção de dados fica no Worker e no D1.
+
+LIMITES IMPORTANTES
+- A recuperação sem e-mail depende dos códigos de recuperação. Se o usuário perder todos os códigos e a senha, não há recuperação automática segura prevista nesta versão.
+- A sessão é guardada em sessionStorage: permanece após recarregar a página na mesma aba, mas é encerrada ao fechar a aba.
+- A sincronização precisa de internet e API disponível. Sem API, o site continua usando localStorage neste navegador.
+- O certificado online confirma que existe um registro emitido pela API Academy 085 e permite consultar os dados públicos registrados. Como o conteúdo e as respostas dos quizzes ficam no frontend estático, esta versão não oferece prova criptográfica de que uma pessoa realizou a avaliação sem adulteração. Não apresente o certificado como diploma oficial, licença profissional ou garantia de identidade.
+- O endpoint de emissão confere no Worker o catálogo permitido, a quantidade de aulas, a quantidade de questões da prova e a nota mínima; ainda depende da declaração de conclusão enviada pelo cliente. Como as respostas dos quizzes ficam no frontend estático, não é prova criptográfica de que a pessoa realizou a avaliação sem adulteração. Uma futura etapa pode mover banco de questões e correção para o servidor.
+- O código não promete proteção contra todos os ataques. Mantenha o Worker atualizado, use HTTPS e monitore uso indevido.
+
+PRESERVAÇÃO DE DADOS
+- As chaves locais academy085_progress_v1 e academy085_preferences_v1 foram mantidas.
+- Não apague localStorage para instalar a V7.
+- A primeira sincronização combina o progresso local com o remoto sem remover aulas concluídas já registradas.
+- Antes de atualizar, faça backup do repositório e do banco D1.
+
+ATUALIZAÇÃO DO SITE
+Substitua os arquivos do site na raiz do repositório. Mantenha api-config.js junto de index.html. A pasta worker é o backend e não precisa ser enviada ao GitHub Pages para funcionar; use seus arquivos no painel/CLI da Cloudflare.

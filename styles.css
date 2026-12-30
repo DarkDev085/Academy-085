@@ -225,3 +225,50 @@ body[data-theme="light"] footer{border-color:#24231f18}
 body[data-theme="light"] .faculty-card{background:linear-gradient(145deg,#fff,#f4f1e9);border-color:#ded8ca}
 body[data-theme="light"] .faculty-card p{color:#65615a}
 body[data-theme="light"] .faculty-meta{border-color:#00000012;color:#68645d}
+
+/* Academy 085 V7.00 — contas, sincronização e validação pública */
+#account-open { border-color: rgba(217,174,86,.38); }
+.account-settings-actions,.certificate-online-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
+.certificate-online-actions { justify-content:center; padding:0 16px 20px; }
+.certificate-online-actions span { flex-basis:100%; text-align:center; color:var(--muted,#a7a7a7); font-size:.86rem; }
+.certificate-online-actions a { text-decoration:none; }
+.dashboard-account-status { display:block; margin-top:7px; color:var(--muted,#a7a7a7); font-size:.82rem; }
+.v7-modal { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:18px; }
+.v7-modal.hidden { display:none; }
+.v7-modal-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); }
+.v7-modal-card { position:relative; width:min(100%,520px); max-height:min(90vh,780px); overflow:auto; padding:clamp(20px,4vw,32px); border:1px solid rgba(218,177,93,.24); border-radius:22px; background:#121317; color:#f3f0e8; box-shadow:0 28px 90px rgba(0,0,0,.5); }
+.v7-modal-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:20px; }
+.v7-modal-head h2 { margin:6px 0 0; font-family:Manrope,sans-serif; font-size:1.7rem; }
+.v7-close { border:0; background:rgba(255,255,255,.08); color:inherit; width:36px; height:36px; border-radius:50%; font-size:1.5rem; cursor:pointer; }
+.v7-field { display:grid; gap:7px; margin:14px 0; color:#dedbd3; font-size:.9rem; font-weight:650; }
+.v7-field input { width:100%; padding:13px 14px; border:1px solid rgba(255,255,255,.13); border-radius:11px; outline:none; color:#fff; background:#1b1c21; font:inherit; }
+.v7-field input:focus { border-color:#d8ad59; box-shadow:0 0 0 3px rgba(216,173,89,.12); }
+.v7-auth-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.v7-text-button { border:0; padding:12px 0; color:#e1bd72; background:transparent; cursor:pointer; font:inherit; }
+.v7-hint { color:#aaa9a5; font-size:.84rem; line-height:1.6; }
+.v7-warning,.v7-error { padding:12px 14px; margin:12px 0; border-radius:10px; font-size:.88rem; line-height:1.5; }
+.v7-warning { color:#f3d99e; background:rgba(191,145,57,.13); border:1px solid rgba(191,145,57,.25); }
+.v7-error { color:#ffb8b8; }
+.v7-recovery-codes { margin-top:20px; padding:16px; border:1px solid rgba(216,173,89,.28); border-radius:14px; background:rgba(216,173,89,.07); }
+.v7-recovery-codes pre { padding:14px; border-radius:10px; white-space:pre-wrap; overflow-wrap:anywhere; background:#090a0d; color:#f1d18d; font-size:.95rem; line-height:1.8; }
+.verify-view { min-height:60vh; display:grid; place-items:center; padding:30px 0; }
+.verify-card { width:min(100%,680px); padding:clamp(22px,5vw,42px); border:1px solid rgba(216,173,89,.25); border-radius:20px; background:var(--panel,#15161b); }
+.verify-card h2 { margin:10px 0; font-family:Manrope,sans-serif; }
+.verify-card p { line-height:1.65; }
+.verify-card #verify-details { margin:20px 0; padding:16px; border-radius:12px; background:rgba(255,255,255,.04); overflow-wrap:anywhere; }
+.verify-card #verify-details p { margin:8px 0; }
+@media(max-width:640px) {
+  .topbar-right { gap:7px; }
+  .topbar-right .platform-label { display:none; }
+  .settings-trigger { font-size:.76rem; padding:9px 10px; }
+  .v7-modal { padding:10px; }
+  .v7-modal-card { border-radius:16px; }
+}
+@media print {
+  .certificate-online-actions { display:none !important; }
+}
+
+.v7-certificates-list { display:grid; gap:9px; margin:12px 0; }
+.v7-certificate-item { display:grid; gap:5px; padding:12px; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:rgba(255,255,255,.035); }
+.v7-certificate-item small { color:#aaa9a5; overflow-wrap:anywhere; }
+.v7-certificate-item a { color:#e1bd72; font-size:.88rem; }

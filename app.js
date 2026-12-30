@@ -1,4 +1,4 @@
-const APP_VERSION = '1.0 V6.98';
+const APP_VERSION = '1.0 V7.00';
 const APP_UPDATED = '30/12/2026';
 const makeLesson = (title, minutes, intro, sections, takeaway, quiz) => ({title, minutes, intro, sections, takeaway, quiz});
 const q = (question, options, answer, explanation) => ({question, options, answer, explanation});
@@ -140,8 +140,30 @@ const courses = [
   }
 ];
 
+
+// Novas formações da V7.00 — os cursos anteriores e seus índices permanecem intactos.
+courses.push({
+  id:'roblox-studio-luau', title:'Criação de Jogos com Roblox Studio e Luau', category:'TECNOLOGIA · DESENVOLVIMENTO DE JOGOS', level:'INICIANTE', duration:'2h10', color:'blue', faculty:'technology', description:'Aprenda os fundamentos de projetos no Roblox Studio, organização de scripts, lógica Luau e comunicação segura entre cliente e servidor.',
+  lessons:[
+    makeAcademicLesson({title:'Estrutura de um projeto no Roblox Studio',minutes:15,intro:'Um projeto organizado facilita encontrar objetos, entender responsabilidades e evoluir sem transformar o Explorer em uma bagunça.',sections:[['Explorer e serviços','O Explorer mostra a hierarquia de objetos. Serviços como Workspace, ReplicatedStorage, ServerScriptService e StarterPlayer têm responsabilidades diferentes.'],['Separação de responsabilidades','Scripts de servidor ficam em locais executados pelo servidor; LocalScripts cuidam de interações locais. Módulos ajudam a compartilhar lógica com limites claros.'],['Organização','Use nomes descritivos, pastas por sistema e uma estrutura previsível. Evite colocar toda a lógica em um único script.']],takeaway:'Organize objetos e scripts de acordo com sua responsabilidade e contexto de execução.',focus:'estrutura de projetos Roblox',principle:'separar objetos e scripts conforme responsabilidade e contexto de execução',purpose:'facilitar manutenção, colaboração e diagnóstico',application:'organizar um sistema simples em pastas e serviços apropriados',misconception:'colocar todos os scripts no Workspace sem considerar o contexto',measure:'conseguir localizar rapidamente cada sistema e explicar onde ele executa',practice:'usar nomes claros e módulos pequenos com responsabilidades definidas',risk:'misturar cliente e servidor pode expor lógica e criar comportamentos inconsistentes',tradeoff:'criar uma estrutura simples que possa crescer sem abstrações excessivas',validation:'testar a experiência e verificar se cada script executa no contexto esperado',critical:'questionar se o objeto realmente precisa existir no cliente ou no servidor',explanation:'A estrutura correta reduz acoplamento e facilita proteger a experiência.'}),
+    makeAcademicLesson({title:'Fundamentos da linguagem Luau',minutes:17,intro:'Luau é a linguagem de script usada no Roblox. Variáveis, funções, tabelas e tipos ajudam a escrever sistemas legíveis e previsíveis.',sections:[['Variáveis e escopo','Prefira local para limitar o escopo. Nomes claros e valores com tipos consistentes reduzem erros difíceis de rastrear.'],['Funções e tabelas','Funções agrupam comportamentos e tabelas organizam dados. Evite funções enormes que misturam interface, regras e persistência.'],['Tipos e validação','Anotações de tipo ajudam ferramentas a identificar incompatibilidades. Dados recebidos de jogadores continuam precisando de validação em tempo de execução.']],takeaway:'Use escopo local, funções coesas e validação explícita de dados.',focus:'fundamentos de Luau',principle:'escrever código com escopo claro, responsabilidades pequenas e dados validados',purpose:'criar sistemas legíveis e previsíveis',application:'separar uma regra de jogo em função com entradas e saídas definidas',misconception:'confiar que um tipo anotado impede dados inválidos em tempo de execução',measure:'reduzir variáveis globais e testar entradas válidas e inválidas',practice:'usar local, nomes descritivos e módulos coesos',risk:'estado global e entradas sem validação podem gerar bugs e brechas',tradeoff:'preferir simplicidade sem perder clareza e segurança',validation:'testar a função com valores de borda e resultados esperados',critical:'verificar quem controla cada dado recebido',explanation:'Boas práticas de linguagem tornam sistemas mais fáceis de manter e proteger.'}),
+    makeAcademicLesson({title:'Eventos, cliente e servidor',minutes:18,intro:'Experiências multiplayer precisam separar apresentação local de regras confiáveis. O servidor deve validar ações importantes, mesmo quando o cliente envia pedidos.',sections:[['Cliente e servidor','O cliente é adequado para interface, câmera e efeitos locais. O servidor deve decidir resultados importantes, como recompensas, dano, inventário e permissões.'],['RemoteEvents','RemoteEvents permitem comunicação entre cliente e servidor. O evento é um pedido, não uma prova de que a ação é legítima.'],['Validação','Confira tipo, faixa, distância, estado do jogador e frequência. Nunca aceite livremente valores de dinheiro, dano ou itens enviados pelo cliente.']],takeaway:'O cliente solicita; o servidor valida e decide ações importantes.',focus:'arquitetura cliente-servidor no Roblox',principle:'manter regras autoritativas no servidor e validar toda solicitação remota',purpose:'proteger a integridade da experiência multiplayer',application:'validar tipo, limites e contexto antes de aceitar um RemoteEvent',misconception:'acreditar que esconder a interface impede um cliente modificado de enviar eventos',measure:'testar solicitações inválidas, repetidas e fora de contexto',practice:'validar no servidor e limitar frequência de eventos',risk:'confiança excessiva no cliente permite exploração e manipulação de estado',tradeoff:'manter o servidor autoritativo sem enviar atualizações desnecessárias',validation:'testar com múltiplos jogadores e entradas malformadas',critical:'perguntar o que um cliente modificado poderia enviar',explanation:'A fronteira de confiança é essencial para jogos online seguros.'}),
+    makeAcademicLesson({title:'Desempenho, testes e limpeza',minutes:16,intro:'Um jogo responsivo depende de medir problemas, limitar trabalho repetido e limpar conexões quando sistemas deixam de existir.',sections:[['Desempenho','Evite loops sem necessidade, buscas repetidas e trabalho pesado por frame. Prefira eventos quando o estado muda.'],['Conexões','Conexões de eventos e tarefas precisam ser encerradas quando o objeto ou sistema deixa de ser usado. Isso evita callbacks acumulados.'],['Testes','Teste em condições diferentes, observe o perfil de desempenho e corrija gargalos reais antes de otimizar por suposição.']],takeaway:'Meça antes de otimizar e limpe conexões e tarefas que não são mais necessárias.',focus:'desempenho e manutenção de jogos',principle:'medir gargalos e controlar o ciclo de vida de tarefas e conexões',purpose:'manter a experiência responsiva e estável',application:'desconectar eventos ao destruir ou desativar um sistema',misconception:'usar loops constantes para verificar estados que já possuem eventos',measure:'comparar uso de CPU, memória e fluidez antes e depois',practice:'usar eventos, limitar atualizações e limpar conexões',risk:'tarefas acumuladas podem degradar desempenho ao longo do tempo',tradeoff:'otimizar o que foi medido sem prejudicar legibilidade',validation:'repetir testes em sessões longas e com vários jogadores',critical:'procurar trabalho duplicado e conexões que continuam ativas',explanation:'Manutenção do ciclo de vida evita vazamentos e trabalho desnecessário.'})
+  ], exam:[]
+});
+courses.push({
+  id:'inteligencia-artificial', title:'Inteligência Artificial e Pensamento Crítico', category:'TECNOLOGIA · INTELIGÊNCIA ARTIFICIAL', level:'INICIANTE', duration:'1h55', color:'blue', faculty:'technology', description:'Entenda conceitos de IA generativa, como avaliar respostas, proteger dados e usar ferramentas de forma responsável.',
+  lessons:[
+    makeAcademicLesson({title:'O que é inteligência artificial',minutes:14,intro:'Inteligência artificial reúne métodos computacionais que executam tarefas associadas a reconhecimento de padrões, previsão, geração e apoio à decisão.',sections:[['Modelos e dados','Sistemas aprendem padrões a partir de dados ou regras. O resultado depende do objetivo, dos dados, do método e do contexto de uso.'],['IA generativa','Modelos generativos produzem texto, imagens, áudio ou código a partir de padrões aprendidos e instruções. Fluência não é garantia de verdade.'],['Limites','Modelos podem errar, inventar detalhes ou reproduzir vieses. A saída precisa ser avaliada conforme o risco da decisão.']],takeaway:'IA é uma ferramenta probabilística; respostas convincentes ainda precisam de verificação.',focus:'fundamentos de inteligência artificial',principle:'compreender objetivos, dados, limites e contexto de sistemas inteligentes',purpose:'usar IA com expectativas realistas',application:'classificar uma tarefa como geração, previsão ou reconhecimento de padrões',misconception:'tratar uma resposta fluente como prova de que está correta',measure:'comparar saídas com fontes confiáveis e critérios definidos',practice:'verificar fatos e registrar incertezas relevantes',risk:'erros e vieses podem influenciar decisões importantes',tradeoff:'usar automação onde agrega valor mantendo revisão humana proporcional ao risco',validation:'testar respostas em exemplos conhecidos e casos difíceis',critical:'distinguir capacidade demonstrada de afirmações de marketing',explanation:'Conhecer limites é tão importante quanto conhecer possibilidades.'}),
+    makeAcademicLesson({title:'Como formular boas instruções',minutes:15,intro:'Uma instrução útil descreve objetivo, contexto, formato e critérios. A resposta melhora quando a tarefa é delimitada e as lacunas são tratadas explicitamente.',sections:[['Contexto','Explique o cenário, o público e o resultado desejado sem compartilhar dados sensíveis desnecessários.'],['Critérios','Defina formato, nível de detalhe, restrições e como avaliar a resposta. Peça que incertezas sejam sinalizadas.'],['Iteração','Revise a primeira resposta, aponte o que faltou e divida tarefas grandes em etapas verificáveis.']],takeaway:'Dê contexto suficiente, critérios claros e revise o resultado com pensamento crítico.',focus:'formulação de instruções para IA',principle:'explicitar objetivo, contexto, formato e critérios de qualidade',purpose:'reduzir ambiguidades e obter resultados mais úteis',application:'reescrever um pedido vago com objetivo, restrições e formato esperado',misconception:'supor que uma instrução longa garante uma resposta correta',measure:'avaliar se a resposta atende aos critérios e se as lacunas foram sinalizadas',practice:'iterar em etapas e conferir fatos antes de reutilizar a saída',risk:'contexto excessivo pode expor informações privadas',tradeoff:'fornecer contexto relevante sem compartilhar dados desnecessários',validation:'comparar a saída com o pedido original e testar exemplos',critical:'questionar pressupostos e pedir evidências quando necessário',explanation:'Boas instruções ajudam, mas não substituem avaliação humana.'}),
+    makeAcademicLesson({title:'Verificação, vieses e alucinações',minutes:16,intro:'Sistemas generativos podem apresentar informações incorretas com linguagem segura. Verificação precisa considerar fonte, data, evidência e impacto do erro.',sections:[['Checagem','Confirme afirmações importantes em fontes primárias ou independentes. Confira datas, números, nomes e contexto.'],['Vieses','Dados e escolhas de projeto podem favorecer determinadas perspectivas ou produzir resultados desiguais.'],['Risco','Quanto maior o impacto de uma decisão, maior deve ser o nível de revisão e validação externa.']],takeaway:'Não terceirize decisões importantes sem verificar evidências e limitações.',focus:'verificação de respostas de IA',principle:'avaliar evidências, fontes, vieses e impacto potencial de erros',purpose:'evitar que saídas incorretas sejam tratadas como fatos',application:'confirmar uma afirmação em fonte primária antes de publicá-la',misconception:'confundir tom confiante com precisão',measure:'rastrear afirmações até fontes e registrar o que não pôde ser confirmado',practice:'checar datas, números e referências de forma independente',risk:'um erro não detectado pode se espalhar para decisões ou publicações',tradeoff:'investir mais verificação em temas de maior impacto',validation:'comparar a resposta com documentos confiáveis e dados atuais',critical:'procurar contraexemplos e possíveis vieses',explanation:'A revisão crítica é parte do uso responsável da IA.'}),
+    makeAcademicLesson({title:'Privacidade, direitos e uso responsável',minutes:15,intro:'Usar IA com responsabilidade inclui proteger dados, respeitar direitos, revisar conteúdo e entender as regras do serviço utilizado.',sections:[['Dados pessoais','Não envie senhas, documentos, dados financeiros ou informações confidenciais sem necessidade e autorização.'],['Direitos autorais','Verifique licenças, permissões e regras aplicáveis antes de reutilizar ou publicar materiais gerados ou fornecidos.'],['Transparência','Em contextos relevantes, informe quando conteúdo automatizado foi usado e mantenha responsabilidade humana sobre a publicação.']],takeaway:'Proteja dados, respeite direitos e assuma responsabilidade pelo conteúdo publicado.',focus:'uso responsável de IA',principle:'minimizar dados, respeitar direitos e revisar resultados antes de publicar',purpose:'reduzir riscos de privacidade, autoria e confiança',application:'remover dados pessoais de um pedido e revisar permissões de uso do resultado',misconception:'supor que tudo que uma ferramenta gera pode ser usado sem restrições',measure:'verificar dados compartilhados, licença e revisão humana',practice:'usar exemplos fictícios e documentar decisões importantes',risk:'exposição de dados e uso indevido de conteúdo podem causar danos',tradeoff:'aproveitar automação sem abrir mão de privacidade e responsabilidade',validation:'revisar políticas, permissões e conteúdo antes de compartilhar',critical:'questionar quem pode acessar os dados e quais direitos se aplicam',explanation:'Uso responsável exige cuidado técnico, jurídico e humano.'})
+  ], exam:[]
+});
+for (const course of courses.filter(item => ['roblox-studio-luau','inteligencia-artificial'].includes(item.id))) course.exam = makeAcademicExam(course.lessons);
+
 // Provas integradoras das novas formações.
-for (const course of courses.filter(item => ['programacao-fundamentos','seguranca-digital','empreendedorismo-digital'].includes(item.id))) {
+for (const course of courses.filter(item => ['programacao-fundamentos','seguranca-digital','empreendedorismo-digital','roblox-studio-luau','inteligencia-artificial'].includes(item.id))) {
   course.exam = makeAcademicExam(course.lessons);
 }
 
@@ -324,7 +346,7 @@ courses.forEach(course => course.lessons.forEach(lesson => {
   lesson.minutes = lesson.readingMinutes + lesson.quizMinutes + 2;
 }));
 
-for (const course of courses.filter(item => ['programacao-fundamentos','seguranca-digital','empreendedorismo-digital'].includes(item.id))) {
+for (const course of courses.filter(item => ['programacao-fundamentos','seguranca-digital','empreendedorismo-digital','roblox-studio-luau','inteligencia-artificial'].includes(item.id))) {
   course.lessons.forEach(lesson => { lesson.quiz = lesson.quiz.slice(0, 11); });
 }
 
@@ -349,7 +371,9 @@ const COURSE_GROUP_BY_ID = {
   'financas-pessoais': 'economy',
   'programacao-fundamentos': 'technology',
   'seguranca-digital': 'technology',
-  'empreendedorismo-digital': 'economy'
+  'empreendedorismo-digital': 'economy',
+  'roblox-studio-luau': 'technology',
+  'inteligencia-artificial': 'technology'
 };
 
 // Módulos organizam as aulas existentes. Os índices e a ordem original são preservados
@@ -390,6 +414,14 @@ const COURSE_MODULES = {
   'empreendedorismo-digital': [
     { start: 0, end: 1, title: 'Ideia e execução', description: 'Problema, público, planejamento e escopo.' },
     { start: 2, end: 3, title: 'Gestão e evolução', description: 'Custos, métricas e melhoria contínua.' }
+  ],
+  'roblox-studio-luau': [
+    { start: 0, end: 1, title: 'Base de desenvolvimento', description: 'Estrutura do projeto e fundamentos Luau.' },
+    { start: 2, end: 3, title: 'Sistemas confiáveis', description: 'Cliente-servidor, segurança e desempenho.' }
+  ],
+  'inteligencia-artificial': [
+    { start: 0, end: 1, title: 'Fundamentos e instruções', description: 'Conceitos e comunicação com modelos.' },
+    { start: 2, end: 3, title: 'Uso crítico e responsável', description: 'Verificação, privacidade e direitos.' }
   ]
 };
 let activeCatalogFilter = 'all';
@@ -492,8 +524,8 @@ function showSettings(){
   $('settings-status').textContent='';applyPreferences();scrollTop();
 }
 const $=id=>document.getElementById(id);
-function hideAll(){['catalog','course-view','lesson-view','quiz-view','exam-view','certificate-view','settings-view','tools-view','dashboard'].forEach(id=>$(id).classList.add('hidden'));$('home-hero').classList.add('hidden')}
-function showHome(){currentView='home';hideAll();$('catalog').classList.remove('hidden');$('home-hero').classList.remove('hidden');$('dashboard').classList.remove('hidden');renderCatalog();renderDashboard();scrollTop()}
+function hideAll(){['certificate-verify-view','catalog','faculties','course-view','lesson-view','quiz-view','exam-view','certificate-view','settings-view','tools-view','dashboard'].forEach(id=>$(id).classList.add('hidden'));$('home-hero').classList.add('hidden')}
+function showHome(){currentView='home';hideAll();$('catalog').classList.remove('hidden');$('faculties').classList.remove('hidden');$('home-hero').classList.remove('hidden');$('dashboard').classList.remove('hidden');renderCatalog();renderDashboard();scrollTop()}
 function scrollTop(){window.scrollTo({top:0,behavior:'smooth'})}
 function renderFaculties(){
   const host=$('faculty-grid');
@@ -573,7 +605,7 @@ function lessonPassingScore(lesson){return Math.ceil(lesson.quiz.length*0.8)}
 function legacyExamTotal(course){return course.id==='bitcoin-zero'?15:10}
 function showExam(){currentView='exam';hideAll();$('exam-view').classList.remove('hidden');$('exam-result').classList.add('hidden');$('exam-form').reset();const saved=courseState(activeCourse.id);$('exam-description').textContent=`${activeCourse.exam.length} questões. É necessário acertar pelo menos ${passingScore(activeCourse)} (80%) para conquistar o certificado. Tentativa ${saved.examAttempts+1}. ${saved.examBestScore!==null&&saved.examBestScore!==undefined?`Melhor nota anterior: ${saved.examBestScore}/${activeCourse.exam.length}.`:''} Se não passar, revise e tente novamente.`;renderQuestions('exam-questions',activeCourse.exam,'eq');scrollTop()}
 function createCertificateId(courseId){const tag=courseId==='bitcoin-zero'?'BTC':courseId.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);const random=globalThis.crypto?.randomUUID?.().replace(/-/g,'').slice(0,12).toUpperCase()||Math.random().toString(36).slice(2,14).toUpperCase();return `A085-${tag}-${new Date().getFullYear()}-${random}`}
-function showCertificate(){const saved=courseState(activeCourse.id);if(!saved.passed)return; if(!saved.certificateId)saved.certificateId=createCertificateId(activeCourse.id);if(!saved.completedAt)saved.completedAt=new Date().toISOString();save();currentView='certificate';hideAll();$('certificate-view').classList.remove('hidden');$('certificate-course').textContent=activeCourse.title;$('student-name').value=state.name||'';updateName();$('certificate-date').textContent=new Date(saved.completedAt).toLocaleDateString('pt-BR');$('certificate-score').textContent=Number.isFinite(saved.score)?`${saved.score}/${saved.scoreTotal||legacyExamTotal(activeCourse)} questões`:'APROVADO';$('certificate-id').textContent=saved.certificateId;scrollTop()}
+function showCertificate(){const saved=courseState(activeCourse.id);if(!saved.passed)return; if(!saved.certificateId)saved.certificateId=createCertificateId(activeCourse.id);if(!saved.completedAt)saved.completedAt=new Date().toISOString();save();currentView='certificate';hideAll();$('certificate-view').classList.remove('hidden');$('certificate-course').textContent=activeCourse.title;$('student-name').value=state.name||'';updateName();$('certificate-date').textContent=new Date(saved.completedAt).toLocaleDateString('pt-BR');$('certificate-score').textContent=Number.isFinite(saved.score)?`${saved.score}/${saved.scoreTotal||legacyExamTotal(activeCourse)} questões`:'APROVADO';$('certificate-id').textContent=saved.certificateId;const idLabel=$('certificate-id-label');if(idLabel)idLabel.textContent=saved.onlineCertificate?'CÓDIGO DE VERIFICAÇÃO':'IDENTIFICAÇÃO LOCAL';const status=$('certificate-online-status');if(status)status.textContent=saved.onlineCertificate?'Certificado registrado online.':'Ainda não registrado online.';if(saved.onlineCertificate){$('certificate-public-link').href=`${location.origin}${location.pathname}?cert=${encodeURIComponent(saved.certificateId)}`;$('certificate-public-link').classList.remove('hidden');}else $('certificate-public-link').classList.add('hidden');scrollTop()}
 function updateName(){$('certificate-name').textContent=state.name.trim()||'Estudante'}
 $('settings-open').addEventListener('click',showSettings);$('settings-back').addEventListener('click',showHome);
 $('theme-select').addEventListener('change',e=>{preferences.theme=e.target.value;savePreferences();$('settings-status').textContent='Preferência salva.'});
@@ -663,7 +695,223 @@ function applyAppVersion(){
   const lessonCount=document.querySelector('[data-lesson-count]');if(lessonCount)lessonCount.textContent=String(courses.reduce((sum,course)=>sum+course.lessons.length,0));
 }
 
+
+
+// ========================= ACADEMY 085 V7.00 =========================
+// Conta real via Cloudflare Worker + D1. Sem credenciais ou segredos no frontend.
+const V7_API_BASE = String(window.ACADEMY085_API_URL || '').trim().replace(/\/$/, '');
+const V7_SESSION_KEY = 'academy085_session_v7';
+let v7Session = null;
+let v7SyncTimer = null;
+let v7SyncBusy = false;
+let v7ApplyingRemote = false;
+try { v7Session = sessionStorage.getItem(V7_SESSION_KEY) || null; } catch (_) {}
+
+function v7ApiReady() { return Boolean(V7_API_BASE && /^https:\/\//i.test(V7_API_BASE)); }
+async function v7Request(path, options={}) {
+  if (!v7ApiReady()) throw new Error('A API ainda não foi configurada. Publique o Worker e informe a URL em api-config.js.');
+  const headers = { 'Content-Type':'application/json', ...(options.headers||{}) };
+  if (v7Session) headers.Authorization = `Bearer ${v7Session}`;
+  const response = await fetch(`${V7_API_BASE}${path}`, { ...options, headers, mode:'cors', cache:'no-store' });
+  const data = await response.json().catch(()=>({error:'Resposta inválida da API.'}));
+  if (!response.ok) { const error=new Error(data.error || `Falha na API (${response.status}).`); error.status=response.status; throw error; }
+  return data;
+}
+function v7SetSession(token) {
+  v7Session = token || null;
+  try { if (v7Session) sessionStorage.setItem(V7_SESSION_KEY,v7Session); else sessionStorage.removeItem(V7_SESSION_KEY); } catch (_) {}
+  v7UpdateAccountUI();
+}
+function v7MergeState(localState, remoteState) {
+  const merged = {
+    courses: { ...(remoteState?.courses||{}), ...(localState?.courses||{}) },
+    name: localState?.name || remoteState?.name || '',
+    favorites: [...new Set([...(remoteState?.favorites||[]),...(localState?.favorites||[])])].filter(id=>courses.some(c=>c.id===id)),
+    notes: (localState?._updatedAt||'') >= (remoteState?._updatedAt||'') ? (localState?.notes||'') : (remoteState?.notes||''),
+    _updatedAt: new Date().toISOString()
+  };
+  for (const course of courses) {
+    const a = localState?.courses?.[course.id] || {};
+    const b = remoteState?.courses?.[course.id] || {};
+    const completed = [...new Set([...(a.completed||[]),...(b.completed||[])])].filter(i=>Number.isInteger(i)&&i>=0&&i<course.lessons.length).sort((x,y)=>x-y);
+    const quizStats = {};
+    for (let i=0;i<course.lessons.length;i++) {
+      const x=a.quizStats?.[i]||{}, y=b.quizStats?.[i]||{};
+      const latest=(x.lastAttemptAt||'') >= (y.lastAttemptAt||'') ? x : y;
+      if (x.attempts||y.attempts) quizStats[i]={attempts:Math.max(x.attempts||0,y.attempts||0),bestScore:Math.max(x.bestScore||0,y.bestScore||0),lastScore:latest.lastScore??null,lastAttemptAt:latest.lastAttemptAt||null,passed:Boolean(x.passed||y.passed)};
+    }
+    const aPassed=Boolean(a.passed), bPassed=Boolean(b.passed);
+    const bestLocal=Number.isFinite(a.score)?a.score:-1, bestRemote=Number.isFinite(b.score)?b.score:-1;
+    const scoreSource=bestLocal>=bestRemote?a:b;
+    merged.courses[course.id]={
+      ...b,...a,completed,passed:aPassed||bPassed,quizStats,
+      examAttempts:Math.max(a.examAttempts||0,b.examAttempts||0),
+      examBestScore:Math.max(a.examBestScore??-1,b.examBestScore??-1) < 0 ? null : Math.max(a.examBestScore??-1,b.examBestScore??-1),
+      examLastScore:((a.examLastAttemptAt||'') >= (b.examLastAttemptAt||'')) ? (a.examLastScore??null) : (b.examLastScore??null),
+      score:scoreSource.score??null,scoreTotal:scoreSource.scoreTotal??null,
+      completedAt:a.completedAt||b.completedAt||null,
+      certificateId:b.onlineCertificate?b.certificateId:(a.onlineCertificate?a.certificateId:(a.certificateId||b.certificateId||null)),
+      onlineCertificate:Boolean(a.onlineCertificate||b.onlineCertificate)
+    };
+  }
+  return merged;
+}
+async function v7SyncNow(showStatus=true) {
+  if (!v7Session || !v7ApiReady() || v7SyncBusy || v7ApplyingRemote) return;
+  v7SyncBusy=true;
+  try {
+    let synced=false;
+    for(let attempt=0;attempt<3&&!synced;attempt++){
+      const remote=await v7Request('/v1/sync');
+      v7ApplyingRemote=true;
+      state=v7MergeState(state,remote.state||{});
+      save();
+      v7ApplyingRemote=false;
+      try {
+        await v7Request('/v1/sync',{method:'PUT',body:JSON.stringify({state,expectedUpdatedAt:remote.updatedAt||null})});
+        synced=true;
+      } catch(error) { if(error.status!==409||attempt===2) throw error; }
+    }
+    if(showStatus) v7SetSyncStatus(synced?'Progresso sincronizado com a conta.':'Conflito de sincronização. Tente novamente.');
+    if(currentView==='home'){renderDashboard();renderCatalog();}
+  } catch(error) {
+    v7ApplyingRemote=false;
+    if(showStatus) v7SetSyncStatus(error.message||'Não foi possível sincronizar agora.');
+  } finally { v7SyncBusy=false; }
+}
+function v7QueueSync() {
+  if (!v7Session || !v7ApiReady() || v7ApplyingRemote) return;
+  clearTimeout(v7SyncTimer);
+  v7SyncTimer=setTimeout(()=>v7SyncNow(false),1200);
+}
+const v7OriginalSave=save;
+save=function(){
+  state._updatedAt=new Date().toISOString();
+  v7OriginalSave();
+  v7QueueSync();
+};
+
+async function v7LoadCertificates(){
+  const host=$('v7-certificates-list');host.textContent='Carregando certificados...';
+  try{
+    const result=await v7Request('/v1/certificates');host.replaceChildren();
+    if(!result.certificates?.length){host.textContent='Você ainda não possui certificados online.';return;}
+    result.certificates.forEach(cert=>{
+      const item=document.createElement('div');item.className='v7-certificate-item';
+      const title=document.createElement('strong');title.textContent=cert.courseTitle;
+      const meta=document.createElement('small');meta.textContent=`${new Date(cert.issuedAt).toLocaleDateString('pt-BR')} · ${cert.score}/${cert.scoreTotal} · ${cert.code}`;
+      const link=document.createElement('a');link.textContent='Verificar';link.href=`${location.origin}${location.pathname}?cert=${encodeURIComponent(cert.code)}`;link.target='_blank';link.rel='noopener';
+      item.append(title,meta,link);host.appendChild(item);
+    });
+  }catch(error){host.textContent=error.message;}
+}
+
+function v7SetSyncStatus(message){const node=$('sync-status');if(node)node.textContent=message;}
+function v7UpdateAccountUI(){
+  const label=$('account-button-label');
+  if(label)label.textContent=v7Session?'Minha conta':'Entrar / Criar conta';
+  const title=$('account-settings-title'),copy=$('account-settings-copy'),logout=$('account-logout');
+  if(title)title.textContent=v7Session?'Conta conectada':'Conta não conectada';
+  if(copy)copy.textContent=v7Session?'Sua sessão está ativa nesta aba. O progresso é sincronizado com sua conta quando a API está disponível.':'Entre ou crie uma conta para sincronizar seu progresso entre dispositivos. Você também pode continuar sem conta, usando o armazenamento local.';
+  if(logout)logout.classList.toggle('hidden',!v7Session);
+}
+function v7OpenAccount(){
+  const modal=$('v7-account-modal'); if(!modal)return;
+  modal.classList.remove('hidden'); modal.setAttribute('aria-hidden','false');
+  $('v7-account-error').textContent='';
+  $('v7-api-warning').classList.toggle('hidden',v7ApiReady());
+  $('v7-auth-forms').classList.toggle('hidden',Boolean(v7Session));
+  $('v7-account-connected').classList.toggle('hidden',!v7Session);
+  $('v7-recovery-panel').classList.add('hidden');
+  $('v7-register-codes').classList.add('hidden');
+  if(v7Session) v7Request('/v1/me').then(data=>{$('v7-account-user').textContent=data.username||'Conta conectada';}).catch(error=>{$('v7-account-error').textContent=error.message;});
+}
+function v7CloseAccount(){const modal=$('v7-account-modal');modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');}
+function v7ShowError(error){$('v7-account-error').textContent=error?.message||'Ocorreu um erro. Tente novamente.';}
+async function v7Register(){
+  const username=$('v7-username').value.trim(),password=$('v7-password').value;
+  $('v7-account-error').textContent='';
+  try {
+    const result=await v7Request('/v1/register',{method:'POST',body:JSON.stringify({username,password,displayName:state.name||''})});
+    v7SetSession(result.token);
+    $('v7-recovery-codes-list').textContent=(result.recoveryCodes||[]).join('\n');
+    $('v7-register-codes').classList.remove('hidden');
+    $('v7-auth-forms').classList.add('hidden');
+    $('v7-account-connected').classList.remove('hidden');
+    $('v7-account-user').textContent=result.username;
+    await v7SyncNow(false);
+    v7SetSyncStatus('Conta criada. Guarde os códigos de recuperação antes de fechar esta janela.');
+  } catch(error){v7ShowError(error);}
+}
+async function v7Login(){
+  const username=$('v7-username').value.trim(),password=$('v7-password').value;
+  $('v7-account-error').textContent='';
+  try {
+    const result=await v7Request('/v1/login',{method:'POST',body:JSON.stringify({username,password})});
+    v7SetSession(result.token);
+    $('v7-auth-forms').classList.add('hidden');$('v7-account-connected').classList.remove('hidden');$('v7-account-user').textContent=result.username;
+    await v7SyncNow(false);
+    v7SetSyncStatus('Login concluído e progresso sincronizado.');
+  } catch(error){v7ShowError(error);}
+}
+async function v7Logout(){
+  try{if(v7Session&&v7ApiReady())await v7Request('/v1/logout',{method:'POST',body:'{}'});}catch(_){}
+  v7SetSession(null);$('v7-account-connected').classList.add('hidden');$('v7-auth-forms').classList.remove('hidden');v7SetSyncStatus('Você saiu. O progresso local continua neste navegador.');v7CloseAccount();
+}
+async function v7Recover(){
+  $('v7-account-error').textContent='';
+  try {
+    const result=await v7Request('/v1/recover',{method:'POST',body:JSON.stringify({username:$('v7-recover-username').value.trim(),recoveryCode:$('v7-recover-code').value.trim(),newPassword:$('v7-recover-password').value})});
+    $('v7-account-error').textContent=result.message||'Senha redefinida. Faça login com a nova senha.';
+    $('v7-recovery-panel').classList.add('hidden');$('v7-auth-forms').classList.remove('hidden');
+  }catch(error){v7ShowError(error);}
+}
+async function v7IssueCertificate(){
+  if(!v7Session){v7OpenAccount();v7SetSyncStatus('Entre na conta para registrar um certificado online.');return;}
+  if(!activeCourse)return;
+  const saved=courseState(activeCourse.id);
+  try{
+    const result=await v7Request('/v1/certificates',{method:'POST',body:JSON.stringify({courseId:activeCourse.id,courseTitle:activeCourse.title,studentName:state.name||$('student-name').value.trim()||'Estudante',score:saved.score,scoreTotal:saved.scoreTotal||activeCourse.exam.length,completedLessons:saved.completed.length,totalLessons:activeCourse.lessons.length,passed:saved.passed})});
+    saved.certificateId=result.code;saved.onlineCertificate=true;saved.completedAt=result.issuedAt;save();
+    $('certificate-id').textContent=result.code;
+    const idLabel=$('certificate-id-label');if(idLabel)idLabel.textContent='CÓDIGO DE VERIFICAÇÃO';
+    const box=$('certificate-online-status');box.textContent=`Certificado registrado online · ${result.code}`;
+    $('certificate-public-link').href=`${location.origin}${location.pathname}?cert=${encodeURIComponent(result.code)}`;
+    $('certificate-public-link').classList.remove('hidden');
+  }catch(error){const box=$('certificate-online-status');box.textContent=error.message;}
+}
+function v7InitAccountUI(){
+  const modal=document.createElement('section');modal.id='v7-account-modal';modal.className='v7-modal hidden';modal.setAttribute('aria-hidden','true');
+  modal.innerHTML=`<div class="v7-modal-backdrop" data-v7-close></div><div class="v7-modal-card" role="dialog" aria-modal="true" aria-labelledby="v7-account-title"><div class="v7-modal-head"><div><div class="eyebrow">ACADEMY 085 · ÁREA DO ALUNO</div><h2 id="v7-account-title">Sua conta</h2></div><button type="button" class="v7-close" data-v7-close aria-label="Fechar">×</button></div><div id="v7-api-warning" class="v7-warning hidden">A API ainda não está conectada. O cadastro online ficará disponível depois de publicar o Worker e configurar a URL em <code>api-config.js</code>.</div><div id="v7-account-error" class="v7-error" role="alert"></div><div id="v7-auth-forms"><label class="v7-field">Nome de usuário<input id="v7-username" autocomplete="username" minlength="3" maxlength="24" placeholder="ex.: estudante085"></label><label class="v7-field">Senha<input id="v7-password" type="password" autocomplete="current-password" minlength="10" maxlength="128" placeholder="Mínimo de 10 caracteres"></label><div class="v7-auth-actions"><button type="button" class="button button-primary" id="v7-login">Entrar</button><button type="button" class="button button-ghost" id="v7-register">Criar conta</button></div><button type="button" class="v7-text-button" id="v7-forgot">Esqueci minha senha</button><p class="v7-hint">Sem e-mail. A recuperação usa um código único entregue no cadastro. Guarde-o fora do dispositivo.</p></div><div id="v7-recovery-panel" class="hidden"><h3>Recuperar acesso</h3><label class="v7-field">Usuário<input id="v7-recover-username" autocomplete="username"></label><label class="v7-field">Código de recuperação<input id="v7-recover-code" autocomplete="off"></label><label class="v7-field">Nova senha<input id="v7-recover-password" type="password" minlength="10" maxlength="128"></label><button type="button" class="button button-primary" id="v7-recover-submit">Redefinir senha</button></div><div id="v7-account-connected" class="hidden"><p>Conectado como <strong id="v7-account-user"></strong>.</p><p class="v7-hint">A sessão fica ativa nesta aba. Ao fechar a aba, será necessário entrar novamente.</p><button type="button" class="button button-ghost" id="v7-sync-now">Sincronizar agora</button><button type="button" class="button button-ghost" id="v7-my-certificates">Meus certificados</button><div id="v7-certificates-list" class="v7-certificates-list"></div><button type="button" class="button button-ghost" id="v7-logout">Sair da conta</button></div><div id="v7-register-codes" class="v7-recovery-codes hidden"><h3>Guarde seus códigos de recuperação</h3><p>Estes códigos aparecem somente agora. Cada código pode ser usado uma única vez. Não os envie a ninguém.</p><pre id="v7-recovery-codes-list"></pre><button type="button" class="button button-ghost" id="v7-copy-codes">Copiar códigos</button></div></div>`;
+  document.body.appendChild(modal);
+  const certificateActions=$('certificate-view').querySelector('.certificate-actions');
+  const online=document.createElement('div');online.className='certificate-online-actions';online.innerHTML='<button type="button" class="button button-ghost" id="certificate-register-online">Registrar certificado online</button><a id="certificate-public-link" class="button button-ghost hidden" target="_blank" rel="noopener">Verificação pública ↗</a><span id="certificate-online-status" role="status"></span>';
+  certificateActions.appendChild(online);
+  $('account-open').addEventListener('click',v7OpenAccount);$('account-settings-open').addEventListener('click',v7OpenAccount);$('account-logout').addEventListener('click',v7Logout);
+  modal.querySelectorAll('[data-v7-close]').forEach(el=>el.addEventListener('click',v7CloseAccount));
+  $('v7-login').addEventListener('click',v7Login);$('v7-register').addEventListener('click',v7Register);$('v7-forgot').addEventListener('click',()=>{$('v7-auth-forms').classList.add('hidden');$('v7-recovery-panel').classList.remove('hidden');$('v7-account-error').textContent='';});
+  $('v7-recover-submit').addEventListener('click',v7Recover);$('v7-logout').addEventListener('click',v7Logout);$('v7-sync-now').addEventListener('click',()=>v7SyncNow(true));$('v7-my-certificates').addEventListener('click',v7LoadCertificates);
+  $('v7-copy-codes').addEventListener('click',async()=>{try{if(!navigator.clipboard?.writeText)throw new Error('clipboard indisponível');await navigator.clipboard.writeText($('v7-recovery-codes-list').textContent);$('v7-account-error').textContent='Códigos copiados.';}catch(_){$('v7-account-error').textContent='Não foi possível copiar automaticamente. Selecione e copie os códigos.';}});
+  $('certificate-register-online').addEventListener('click',v7IssueCertificate);
+  $('verify-close').addEventListener('click',()=>{history.replaceState(null,'',location.pathname);showHome();});
+  $('dashboard-message').insertAdjacentHTML('afterend','<span class="dashboard-account-status" id="dashboard-account-status"></span>');
+  v7UpdateAccountUI();
+  if(v7Session&&v7ApiReady())v7Request('/v1/me').then(()=>v7SyncNow(false)).catch(()=>{v7SetSession(null);v7SetSyncStatus('Sessão expirada. Entre novamente.');});
+}
+function v7Escape(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+
+// A sessão é opcional: sem API, todo o fluxo local anterior continua funcionando.
+v7InitAccountUI();
+
 applyAppVersion();
 applyPreferences();
 renderDashboard();
 showHome();
+const v7PublicCertificateCode=new URLSearchParams(location.search).get('cert');
+if(v7PublicCertificateCode){
+  hideAll();$('certificate-verify-view').classList.remove('hidden');
+  v7Request(`/v1/certificates/${encodeURIComponent(v7PublicCertificateCode)}`).then(result=>{
+    $('verify-message').textContent=result.valid?'Este certificado consta como emitido pela Academy 085.':'Este registro foi encontrado, mas está marcado como revogado.';
+    $('verify-details').innerHTML=`<p><strong>Estudante:</strong> ${v7Escape(result.studentName)}</p><p><strong>Curso:</strong> ${v7Escape(result.courseTitle)}</p><p><strong>Data:</strong> ${new Date(result.issuedAt).toLocaleDateString('pt-BR')}</p><p><strong>Código:</strong> ${v7Escape(result.code)}</p><p><strong>Resultado:</strong> ${result.score}/${result.scoreTotal}</p>`;
+  }).catch(error=>{$('verify-message').textContent=error.message||'Certificado não encontrado ou API indisponível.';});
+}
