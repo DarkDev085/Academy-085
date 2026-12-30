@@ -1,37 +1,4 @@
-ACADEMY 085 — ATUALIZAÇÃO V5
+ACADEMY 085 — VERSÃO 1.0 V6
 
-ARQUIVOS DO SITE
-- index.html
-- app.js
-- styles.css
-- README.md
-
-PRINCIPAIS MELHORIAS
-- Conteúdo ampliado nas 35 aulas, incluindo estudos de caso e aplicação prática.
-- Cada aula agora possui avaliação individual com 5 questões.
-- Aprovação nas avaliações das aulas: 4 de 5 respostas corretas.
-- Provas finais dos cursos mantidas, com aprovação mínima de 80%.
-- Minutagem recalculada pelo conteúdo real: palavras / 120 palavras por minuto, somadas a uma estimativa para avaliação e prática.
-- Interface das aulas e avaliações refinada.
-- Certificado preto e dourado inspirado na referência enviada, com nome, curso, data, resultado e identificador local.
-- Impressão/PDF do certificado ajustada para paisagem.
-- Chave de progresso academy085_progress_v1 preservada.
-- IDs dos cursos e ordem das aulas preservados.
-
-IMPORTANTE SOBRE CERTIFICADOS
-O identificador é gerado localmente e salvo no navegador. Ainda não há validação pública independente, assinatura digital ou registro central. Não é um certificado autenticado por autoridade externa.
-
-IMPORTANTE SOBRE PROGRESSO
-O progresso continua salvo no localStorage. Não sincroniza entre dispositivos e pode ser perdido se os dados do navegador forem apagados.
-
-COMO PUBLICAR
-1. Faça backup dos arquivos atuais.
-2. Extraia o ZIP.
-3. Substitua index.html, app.js, styles.css e README.md na pasta atual do site no GitHub.
-4. Faça commit e aguarde o GitHub Pages atualizar.
-
-VALIDAÇÃO
-- JavaScript passou em node --check.
-- IDs do HTML verificados sem duplicatas.
-- 5 cursos, 35 aulas e 175 questões individuais conferidos por script.
-- Não foi publicado nem testado em todos os navegadores.
+Substitua os quatro arquivos da raiz do repositório pelos arquivos desta pasta.
+O login GitHub, sincronização e verificação pública de certificados ainda dependem de backend e não estão ativos nesta versão.

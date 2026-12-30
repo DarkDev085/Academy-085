@@ -154,7 +154,12 @@ courses.forEach(course => course.lessons.forEach(lesson => {
   const base = lesson.quiz.slice();
   lesson.quiz = [...base,
     q(`Qual afirmação resume melhor a principal lição de “${lesson.title}”?`, [lesson.takeaway, 'O tema garante um resultado positivo quando seguido sem exceções.', 'O contexto, os custos e os riscos podem ser ignorados.'], 0, `A ideia central é: ${lesson.takeaway}`),
-    q(`Depois de estudar “${lesson.title}”, qual é a atitude mais responsável?`, ['Agir imediatamente sem conferir as premissas.', 'Aplicar o conceito a um caso concreto, verificar o contexto e reconhecer limites.', 'Tratar um exemplo isolado como regra universal.'], 1, 'Uma boa decisão usa o conceito com contexto, verifica premissas e reconhece incertezas.')
+    q(`Depois de estudar “${lesson.title}”, qual é a atitude mais responsável?`, ['Agir imediatamente sem conferir as premissas.', 'Aplicar o conceito a um caso concreto, verificar o contexto e reconhecer limites.', 'Tratar um exemplo isolado como regra universal.'], 1, 'Uma boa decisão usa o conceito com contexto, verifica premissas e reconhece incertezas.'),
+    q(`Ao encontrar uma informação nova sobre “${lesson.title}”, o que fazer primeiro?`, ['Compartilhar sem verificar.', 'Conferir a fonte, o contexto e possíveis limitações.', 'Assumir que toda afirmação popular é correta.'], 1, 'Verificar fonte, contexto e limitações evita transformar uma afirmação isolada em certeza.'),
+    q(`Qual cenário demonstra compreensão real de “${lesson.title}”?`, ['Repetir uma definição sem entender sua aplicação.', 'Aplicar o conceito a um exemplo e explicar seus limites.', 'Ignorar exceções e riscos.'], 1, 'Compreender envolve aplicar, explicar e reconhecer limites.'),
+    q(`Se duas fontes discordarem sobre “${lesson.title}”, qual caminho é melhor?`, ['Comparar evidências, datas e métodos usados.', 'Escolher a afirmação mais chamativa.', 'Ignorar as duas sem analisar.'], 0, 'Compare a qualidade das evidências e o contexto antes de concluir.'),
+    q(`Qual é um sinal de estudo cuidadoso sobre “${lesson.title}”?`, ['Aceitar uma promessa sem condições.', 'Distinguir fatos, opiniões e incertezas.', 'Usar um caso isolado como prova definitiva.'], 1, 'Separar fatos, opiniões e incertezas melhora a qualidade do raciocínio.'),
+    q(`Antes de aplicar o conteúdo de “${lesson.title}”, é importante...`, ['Verificar se as condições do caso são compatíveis.', 'Ignorar custos e consequências.', 'Supor que o resultado será igual para todos.'], 0, 'O contexto pode mudar a aplicação e o resultado de um conceito.')
   ];
   const textForTiming = [lesson.intro, ...lesson.sections.flatMap(section => [section[0], section[1]]), lesson.takeaway].join(' ');
   const wordCount = textForTiming.trim().split(/\s+/).filter(Boolean).length;
@@ -196,7 +201,7 @@ let state=loadState(), activeCourse=null, activeLesson=0, currentView='home';
 
 // Normaliza dados antigos/incompletos do navegador para não interromper o catálogo.
 function loadState(){
-  const fallback={courses:{},name:''};
+  const fallback={courses:{},name:'',favorites:[],notes:''};
   try{
     const raw=localStorage.getItem(STORAGE);
     if(!raw)return fallback;
@@ -204,7 +209,9 @@ function loadState(){
     if(!parsed || typeof parsed!=='object' || Array.isArray(parsed))return fallback;
     return {
       courses: parsed.courses && typeof parsed.courses==='object' && !Array.isArray(parsed.courses) ? parsed.courses : {},
-      name: typeof parsed.name==='string' ? parsed.name : ''
+      name: typeof parsed.name==='string' ? parsed.name : '',
+      favorites: Array.isArray(parsed.favorites) ? parsed.favorites.filter(id => courses.some(course => course.id === id)) : [],
+      notes: typeof parsed.notes==='string' ? parsed.notes.slice(0,12000) : ''
     };
   }catch(error){
     console.warn('Não foi possível carregar o progresso salvo:',error);
@@ -258,8 +265,8 @@ function showSettings(){
   $('settings-status').textContent='';applyPreferences();scrollTop();
 }
 const $=id=>document.getElementById(id);
-function hideAll(){['catalog','course-view','lesson-view','quiz-view','exam-view','certificate-view','settings-view'].forEach(id=>$(id).classList.add('hidden'));$('home-hero').classList.add('hidden')}
-function showHome(){currentView='home';hideAll();$('catalog').classList.remove('hidden');$('home-hero').classList.remove('hidden');renderCatalog();scrollTop()}
+function hideAll(){['catalog','course-view','lesson-view','quiz-view','exam-view','certificate-view','settings-view','tools-view','dashboard'].forEach(id=>$(id).classList.add('hidden'));$('home-hero').classList.add('hidden')}
+function showHome(){currentView='home';hideAll();$('catalog').classList.remove('hidden');$('home-hero').classList.remove('hidden');$('dashboard').classList.remove('hidden');renderCatalog();renderDashboard();scrollTop()}
 function scrollTop(){window.scrollTo({top:0,behavior:'smooth'})}
 function renderCatalog(){
   const grid=$('course-grid');
@@ -272,8 +279,9 @@ function renderCatalog(){
     const s=courseState(c.id),done=s.completed.length,card=document.createElement('article');
     const group = COURSE_GROUPS[COURSE_GROUP_BY_ID[c.id]];
     card.className='catalog-card';
-    card.innerHTML=`<div class="catalog-card-top"><span class="course-index">${String(courses.indexOf(c)+1).padStart(2,'0')}</span><span class="level">${c.level}</span></div><div class="catalog-group">${group.label}</div><div class="eyebrow">${c.category}</div><h3>${c.title}</h3><p>${c.description}</p><div class="catalog-stats"><span>${c.lessons.length} aulas</span><span>${formatDuration(getCourseMinutes(c))}</span><span>${done}/${c.lessons.length} concluídas</span></div><div class="progress-track"><div style="width:${c.lessons.length ? Math.min(100,done/c.lessons.length*100) : 0}%"></div></div><button type="button" class="button button-primary">${s.passed?'Rever curso':'Explorar curso'} ↗</button>`;
-    card.querySelector('button').addEventListener('click',()=>openCourse(c.id));
+    card.innerHTML=`<div class="catalog-card-top"><span class="course-index">${String(courses.indexOf(c)+1).padStart(2,'0')}</span><span class="level">${c.level}</span></div><div class="catalog-group">${group.label}</div><div class="eyebrow">${c.category}</div><h3>${c.title}</h3><p>${c.description}</p><div class="catalog-stats"><span>${c.lessons.length} aulas</span><span>${formatDuration(getCourseMinutes(c))}</span><span>${done}/${c.lessons.length} concluídas</span></div><div class="progress-track"><div style="width:${c.lessons.length ? Math.min(100,done/c.lessons.length*100) : 0}%"></div></div><div class="catalog-actions"><button type="button" class="button button-primary">${s.passed?'Rever curso':'Explorar curso'} ↗</button><button type="button" class="favorite-button" aria-label="${(state.favorites||[]).includes(c.id)?'Remover dos':'Adicionar aos'} favoritos">${(state.favorites||[]).includes(c.id)?'★':'☆'}</button></div>`;
+    card.querySelector('.button').addEventListener('click',()=>openCourse(c.id));
+    card.querySelector('.favorite-button').addEventListener('click',()=>{state.favorites=state.favorites||[];state.favorites=state.favorites.includes(c.id)?state.favorites.filter(id=>id!==c.id):[...state.favorites,c.id];save();renderCatalog();});
     grid.appendChild(card);
   });
   document.querySelectorAll('[data-catalog-filter]').forEach(button => {
@@ -312,7 +320,7 @@ $('accent-select').addEventListener('change',e=>{preferences.accent=e.target.val
 $('settings-reset').addEventListener('click',()=>{preferences={...DEFAULT_PREFERENCES};savePreferences();$('settings-status').textContent='Padrão restaurado.'});
 $('home-link').addEventListener('click',e=>{e.preventDefault();showHome()});$('course-back').addEventListener('click',showHome);$('lesson-back').addEventListener('click',()=>{currentView='course';hideAll();$('course-view').classList.remove('hidden');renderCourse();scrollTop()});$('quiz-back').addEventListener('click',()=>openLesson(activeLesson));$('exam-back').addEventListener('click',()=>openCourse(activeCourse.id));$('certificate-back').addEventListener('click',()=>openCourse(activeCourse.id));
 $('lesson-quiz-button').addEventListener('click',openQuiz);$('next-button').addEventListener('click',()=>openLesson(Math.min(activeLesson+1,activeCourse.lessons.length-1)));$('exam-button').addEventListener('click',()=>courseState(activeCourse.id).passed?showCertificate():showExam());
-$('quiz-form').addEventListener('submit',e=>{e.preventDefault();const l=activeCourse.lessons[activeLesson],score=grade('quiz-form',l.quiz,'lq'),result=$('quiz-result');result.classList.remove('hidden');if(score>=4){const s=courseState(activeCourse.id);if(!s.completed.includes(activeLesson))s.completed.push(activeLesson);s.completed.sort((a,b)=>a-b);save();result.innerHTML=`<strong>Boa! ${score}/${l.quiz.length} — aula concluída.</strong><br>${l.quiz.map((x,i)=>`<p>${i+1}. ${x.explanation}</p>`).join('')}<button type="button" class="button button-primary" id="quiz-continue">Voltar ao curso ↗</button>`;$('quiz-continue').addEventListener('click',()=>openCourse(activeCourse.id));}else{result.innerHTML=`<strong>${score}/${l.quiz.length} — ainda não foi dessa vez.</strong><br>Você precisa de pelo menos 4 acertos. Revise a aula e tente novamente.<br>${l.quiz.map((x,i)=>`<p>${i+1}. ${x.explanation}</p>`).join('')}<button type="button" class="button button-ghost" id="quiz-retry">Tentar novamente</button>`;$('quiz-retry').addEventListener('click',openQuiz)}result.scrollIntoView({behavior:'smooth',block:'center'})});
+$('quiz-form').addEventListener('submit',e=>{e.preventDefault();const l=activeCourse.lessons[activeLesson],score=grade('quiz-form',l.quiz,'lq'),result=$('quiz-result');result.classList.remove('hidden');if(score>=8){const s=courseState(activeCourse.id);if(!s.completed.includes(activeLesson))s.completed.push(activeLesson);s.completed.sort((a,b)=>a-b);save();result.innerHTML=`<strong>Boa! ${score}/${l.quiz.length} — aula concluída.</strong><br>${l.quiz.map((x,i)=>`<p>${i+1}. ${x.explanation}</p>`).join('')}<button type="button" class="button button-primary" id="quiz-continue">Voltar ao curso ↗</button>`;$('quiz-continue').addEventListener('click',()=>openCourse(activeCourse.id));}else{result.innerHTML=`<strong>${score}/${l.quiz.length} — ainda não foi dessa vez.</strong><br>Você precisa de pelo menos 8 acertos. Revise a aula e tente novamente.<br>${l.quiz.map((x,i)=>`<p>${i+1}. ${x.explanation}</p>`).join('')}<button type="button" class="button button-ghost" id="quiz-retry">Tentar novamente</button>`;$('quiz-retry').addEventListener('click',openQuiz)}result.scrollIntoView({behavior:'smooth',block:'center'})});
 $('exam-form').addEventListener('submit',e=>{e.preventDefault();const score=grade('exam-form',activeCourse.exam,'eq'),s=courseState(activeCourse.id),result=$('exam-result');result.classList.remove('hidden');if(score>=passingScore(activeCourse)){s.passed=true;s.score=score;s.certificateId=s.certificateId||createCertificateId(activeCourse.id);s.completedAt=s.completedAt||new Date().toISOString();save();result.innerHTML=`<strong>APROVADO — ${score}/${activeCourse.exam.length} acertos.</strong><br>Você concluiu a trilha. Seu certificado está liberado.<br><button type="button" class="button button-primary" id="exam-certificate">Ver certificado ↗</button>`;$('exam-certificate').addEventListener('click',showCertificate)}else{result.innerHTML=`<strong>${score}/${activeCourse.exam.length} acertos.</strong><br>Você precisa de pelo menos ${passingScore(activeCourse)}. Revise as aulas e tente novamente.<br><button type="button" class="button button-ghost" id="exam-retry">Refazer prova</button>`;$('exam-retry').addEventListener('click',showExam)}result.scrollIntoView({behavior:'smooth',block:'center'})});
 $('student-name').addEventListener('input',e=>{state.name=e.target.value;save();updateName()});$('print-button').addEventListener('click',()=>window.print());
 document.querySelectorAll('[data-catalog-filter]').forEach(button => {
@@ -322,5 +330,23 @@ document.querySelectorAll('[data-catalog-filter]').forEach(button => {
   });
 });
 
+
+function renderDashboard(){
+ const totalLessons=courses.reduce((n,c)=>n+c.lessons.length,0);
+ const done=courses.reduce((n,c)=>n+courseState(c.id).completed.length,0);
+ const passed=courses.filter(c=>courseState(c.id).passed).length;
+ $('stat-done').textContent=String(done);$('stat-courses').textContent=`${passed}/${courses.length}`;$('stat-percent').textContent=`${Math.round(done/totalLessons*100)}%`;
+ $('dashboard-name').value=state.name||'';
+ $('dashboard-message').textContent=done?`Você já concluiu ${done} de ${totalLessons} aulas. Continue no seu ritmo.`:'Seu progresso fica salvo neste navegador. Comece por uma aula e avance no seu ritmo.';
+}
+function showFavorites(){const ids=state.favorites||[];if(!ids.length){$('dashboard-message').textContent='Você ainda não adicionou cursos aos favoritos.';return;}activeCatalogFilter='all';renderCatalog();$('course-grid').querySelectorAll('.catalog-card').forEach(card=>{const title=card.querySelector('h3')?.textContent;const course=courses.find(c=>c.title===title);if(course&&!ids.includes(course.id))card.remove();});$('catalog').scrollIntoView({behavior:'smooth'});}
+function openTools(){currentView='tools';hideAll();$('tools-view').classList.remove('hidden');$('study-notes').value=state.notes||'';updateConverters();scrollTop();}
+function updateConverters(){const btc=Math.max(0,Number($('btc-input').value)||0);const sats=Math.max(0,Number($('satoshi-input').value)||0);$('satoshi-output').textContent=`${(btc*100000000).toLocaleString('pt-BR',{maximumFractionDigits:0})} satoshis`;$('btc-output').textContent=`${(sats/100000000).toLocaleString('pt-BR',{maximumFractionDigits:8})} BTC`;}
+$('dashboard-name').addEventListener('input',e=>{state.name=e.target.value;save();});
+$('show-favorites').addEventListener('click',showFavorites);$('tools-open').addEventListener('click',openTools);$('tools-back').addEventListener('click',showHome);
+$('btc-input').addEventListener('input',updateConverters);$('satoshi-input').addEventListener('input',updateConverters);
+$('study-notes').addEventListener('input',e=>{state.notes=e.target.value.slice(0,12000);save();$('notes-status').textContent='Salvo neste navegador.';});
+
 applyPreferences();
+renderDashboard();
 showHome();
