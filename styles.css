@@ -28,3 +28,73 @@
   .lesson-number{width:34px;height:34px}
   .lesson-info strong{font-size:12px}
 }
+
+
+/* Academy 085 — identidade visual, temas e preferências */
+:root{--accent:var(--gold);--accent-soft:var(--gold2);--accent-rgb:214,174,104}
+body[data-accent="blue"]{--accent:#78a9e8;--accent-soft:#b6d4ff;--accent-rgb:120,169,232;--gold:#78a9e8;--gold2:#b6d4ff}
+body[data-accent="green"]{--accent:#78bd91;--accent-soft:#b4e6c5;--accent-rgb:120,189,145;--gold:#78bd91;--gold2:#b4e6c5}
+body[data-accent="purple"]{--accent:#b39ae8;--accent-soft:#d6c8ff;--accent-rgb:179,154,232;--gold:#b39ae8;--gold2:#d6c8ff}
+body[data-accent] .eyebrow,body[data-accent] .brand-dot,body[data-accent] .course-index,body[data-accent] .card-icon{color:var(--accent)}
+body[data-accent] .hero h1 em,body[data-accent] .progress-head strong{color:var(--accent-soft)}
+body[data-accent] .status-dot,body[data-accent] .eyebrow span,body[data-accent] .progress-track div{background:var(--accent)}
+body[data-accent] .button-primary{background:var(--accent);color:#151515}
+body[data-accent] .button-primary:hover{background:var(--accent-soft)}
+body[data-accent] .filter-chip.active{border-color:var(--accent);color:var(--accent-soft);background:rgba(var(--accent-rgb),.12)}
+body[data-accent] .lesson-row:hover,body[data-accent] .lesson-row:focus-visible{border-color:var(--accent)}
+.topbar-right{gap:14px}
+.settings-trigger{appearance:none;border:1px solid #343741;border-radius:5px;background:#14171c;color:#c9cbd0;padding:9px 12px;font:600 10px Manrope;cursor:pointer}
+.settings-trigger:hover{border-color:var(--accent);color:var(--accent-soft)}
+.hero{position:relative;isolation:isolate}
+.hero::after{content:"₿";position:absolute;z-index:-1;right:2%;top:65px;width:170px;height:170px;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.28);border-radius:50%;color:rgba(var(--accent-rgb),.12);font:800 115px Manrope;box-shadow:0 0 0 14px rgba(var(--accent-rgb),.025),0 0 0 30px rgba(var(--accent-rgb),.018),inset 0 0 50px rgba(var(--accent-rgb),.04);transform:rotate(10deg);pointer-events:none}
+.settings-view{padding:0 0 70px}
+.settings-content{max-width:700px;margin:42px auto 0}
+.settings-content h2{font:600 clamp(32px,5vw,46px) Manrope;letter-spacing:-1.5px;margin:12px 0}
+.settings-intro{color:var(--muted);font-size:13px;line-height:1.7}
+.settings-panel{margin-top:28px;padding:8px 22px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.setting-field{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 0;border-bottom:1px solid var(--line)}
+.setting-field>span{display:grid;gap:5px}
+.setting-field strong{font:600 13px Manrope;color:var(--text)}
+.setting-field small{font-size:11px;color:var(--muted);line-height:1.5}
+.setting-field select{min-width:170px;max-width:48%;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);color:var(--text);font:500 11px "DM Sans"}
+.settings-actions{display:flex;align-items:center;gap:14px;padding:18px 0 12px;flex-wrap:wrap}
+.settings-status{font-size:11px;color:var(--accent-soft)}
+body[data-theme="light"]{--bg:#f4f2ed;--panel:#fffefa;--panel2:#f0eee8;--line:#dedbd2;--text:#24231f;--muted:#686b72;background:var(--bg);color:var(--text)}
+body[data-theme="light"] .topbar{border-color:#24231f18}
+body[data-theme="light"] .topbar-right,body[data-theme="light"] .catalog-note,body[data-theme="light"] footer{color:#77766f}
+body[data-theme="light"] .hero-copy,body[data-theme="light"] .catalog-card>p,body[data-theme="light"] .info-card p,body[data-theme="light"] .exam-card p{color:#62656b}
+body[data-theme="light"] .hero-meta,body[data-theme="light"] .catalog-stats{color:#686b72}
+body[data-theme="light"] .hero-meta b{color:#292821}
+body[data-theme="light"] .catalog-card,body[data-theme="light"] .course-card,body[data-theme="light"] .info-card,body[data-theme="light"] .settings-panel{background:linear-gradient(145deg,#fffefa,#f5f3ee)}
+body[data-theme="light"] .exam-card{background:linear-gradient(145deg,#f5ead7,#fffaf0);border-color:#dfcda9}
+body[data-theme="light"] .lesson-view{background:#fffefa}
+body[data-theme="light"] .lesson-row{background:linear-gradient(145deg,#fffefa,#f5f3ee);border-color:#dedbd2;color:var(--text)}
+body[data-theme="light"] .lesson-row:hover,body[data-theme="light"] .lesson-row:focus-visible{background:#fff;border-color:var(--accent)}
+body[data-theme="light"] .lesson-row.done{background:#f5f0e5;border-color:#c9b78f}
+body[data-theme="light"] .lesson-number{background:#f3f0e9;border-color:#d8d3c8}
+body[data-theme="light"] .lesson-body{color:#42454b}
+body[data-theme="light"] .lesson-body h3{color:#24231f}
+body[data-theme="light"] .lesson-body .callout{background:#f7f0e2;color:#675331}
+body[data-theme="light"] .filter-chip{background:#fffefa;color:#555961;border-color:#d8d5cc}
+body[data-theme="light"] .filter-chip.active{background:rgba(var(--accent-rgb),.14);color:#4b3a1e}
+body[data-theme="light"] .settings-trigger{background:#fffefa;color:#45474d;border-color:#d8d5cc}
+body[data-theme="light"] .setting-field select{background:#fff;color:#24231f;border-color:#d8d5cc}
+body[data-theme="light"] .back-button,body[data-theme="light"] .muted,body[data-theme="light"] .lesson-info small{color:#686b72}
+body[data-theme="light"] .button-ghost{color:#44474d;border-color:#c9c6bd}
+body[data-theme="light"] .progress-track{background:#dedbd2}
+body[data-theme="light"] .result{background:#f7f0e2;color:#514329}
+body[data-theme="light"] .result p{color:#65583f}
+body[data-theme="light"] .name-label{color:#555961}
+body[data-theme="light"] .name-label input{background:#fff;color:#24231f;border-color:#d8d5cc}
+body[data-theme="light"] footer{border-color:#24231f18}
+@media(max-width:760px){
+  .hero::after{right:-5px;top:20px;width:92px;height:92px;font-size:62px;opacity:.65}
+  .topbar-right{gap:8px}
+  .platform-label{display:none}
+  .settings-trigger{padding:8px 9px;font-size:9px}
+  .settings-content{margin-top:30px}
+  .settings-panel{padding:5px 15px}
+  .setting-field{align-items:flex-start;flex-direction:column;gap:10px}
+  .setting-field select{max-width:none;width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

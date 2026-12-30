@@ -111,15 +111,15 @@ courses.forEach(course => course.lessons.forEach(lesson => {
 
 const COURSE_GROUPS = {
   bitcoin: { label: 'Bitcoin', description: 'Fundamentos, mercado e estratégia responsável.' },
-  technology: { label: 'Tecnologia', description: 'Blockchain e aplicações descentralizadas.' },
-  finance: { label: 'Finanças', description: 'Organização financeira e decisões do dia a dia.' }
+  technology: { label: 'Tecnologia e Segurança', description: 'Blockchain, custódia, proteção e aplicações digitais.' },
+  economy: { label: 'Economia e Finanças', description: 'Organização financeira e decisões econômicas do dia a dia.' }
 };
 const COURSE_GROUP_BY_ID = {
   'bitcoin-zero': 'bitcoin',
   'mercado-analise': 'bitcoin',
-  'estrategia-seguranca': 'bitcoin',
+  'estrategia-seguranca': 'technology',
   'blockchain-web3': 'technology',
-  'financas-pessoais': 'finance'
+  'financas-pessoais': 'economy'
 };
 let activeCatalogFilter = 'all';
 
@@ -134,6 +134,9 @@ function formatDuration(totalMinutes) {
 }
 
 const STORAGE='academy085_progress_v1';
+const PREFERENCES_STORAGE='academy085_preferences_v1';
+const DEFAULT_PREFERENCES={theme:'dark',accent:'gold'};
+let preferences=loadPreferences();
 let state=loadState(), activeCourse=null, activeLesson=0, currentView='home';
 
 // Normaliza dados antigos/incompletos do navegador para não interromper o catálogo.
@@ -174,8 +177,33 @@ function save(){
   try{localStorage.setItem(STORAGE,JSON.stringify(state));}
   catch(error){console.warn('Não foi possível salvar o progresso:',error);}
 }
+function loadPreferences(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(PREFERENCES_STORAGE)||'null');
+    return {theme:['dark','light'].includes(saved?.theme)?saved.theme:DEFAULT_PREFERENCES.theme,accent:['gold','blue','green','purple'].includes(saved?.accent)?saved.accent:DEFAULT_PREFERENCES.accent};
+  }catch(error){return {...DEFAULT_PREFERENCES}}
+}
+function applyPreferences(){
+  document.body.dataset.theme=preferences.theme;
+  document.body.dataset.accent=preferences.accent;
+  const themeColor=document.querySelector('meta[name="theme-color"]');
+  if(themeColor)themeColor.content=preferences.theme==='light'?'#f4f2ed':'#0b0c0f';
+  const themeSelect=document.getElementById('theme-select');
+  const accentSelect=document.getElementById('accent-select');
+  if(themeSelect)themeSelect.value=preferences.theme;
+  if(accentSelect)accentSelect.value=preferences.accent;
+}
+function savePreferences(){
+  try{localStorage.setItem(PREFERENCES_STORAGE,JSON.stringify(preferences));}
+  catch(error){console.warn('Não foi possível salvar as preferências:',error)}
+  applyPreferences();
+}
+function showSettings(){
+  currentView='settings';hideAll();$('settings-view').classList.remove('hidden');
+  $('settings-status').textContent='';applyPreferences();scrollTop();
+}
 const $=id=>document.getElementById(id);
-function hideAll(){['catalog','course-view','lesson-view','quiz-view','exam-view','certificate-view'].forEach(id=>$(id).classList.add('hidden'));$('home-hero').classList.add('hidden')}
+function hideAll(){['catalog','course-view','lesson-view','quiz-view','exam-view','certificate-view','settings-view'].forEach(id=>$(id).classList.add('hidden'));$('home-hero').classList.add('hidden')}
 function showHome(){currentView='home';hideAll();$('catalog').classList.remove('hidden');$('home-hero').classList.remove('hidden');renderCatalog();scrollTop()}
 function scrollTop(){window.scrollTo({top:0,behavior:'smooth'})}
 function renderCatalog(){
@@ -222,6 +250,10 @@ function passingScore(course){return Math.ceil(course.exam.length*0.8)}
 function showExam(){currentView='exam';hideAll();$('exam-view').classList.remove('hidden');$('exam-result').classList.add('hidden');$('exam-form').reset();$('exam-description').textContent=`${activeCourse.exam.length} questões. É necessário acertar pelo menos ${passingScore(activeCourse)} para conquistar o certificado. Se não passar, revise e tente novamente.`;renderQuestions('exam-questions',activeCourse.exam,'eq');scrollTop()}
 function showCertificate(){currentView='certificate';hideAll();$('certificate-view').classList.remove('hidden');$('certificate-course').textContent=activeCourse.title;$('student-name').value=state.name||'';updateName();$('certificate-date').textContent=new Date().toLocaleDateString('pt-BR');scrollTop()}
 function updateName(){$('certificate-name').textContent=state.name.trim()||'Estudante'}
+$('settings-open').addEventListener('click',showSettings);$('settings-back').addEventListener('click',showHome);
+$('theme-select').addEventListener('change',e=>{preferences.theme=e.target.value;savePreferences();$('settings-status').textContent='Preferência salva.'});
+$('accent-select').addEventListener('change',e=>{preferences.accent=e.target.value;savePreferences();$('settings-status').textContent='Preferência salva.'});
+$('settings-reset').addEventListener('click',()=>{preferences={...DEFAULT_PREFERENCES};savePreferences();$('settings-status').textContent='Padrão restaurado.'});
 $('home-link').addEventListener('click',e=>{e.preventDefault();showHome()});$('course-back').addEventListener('click',showHome);$('lesson-back').addEventListener('click',()=>{currentView='course';hideAll();$('course-view').classList.remove('hidden');renderCourse();scrollTop()});$('quiz-back').addEventListener('click',()=>openLesson(activeLesson));$('exam-back').addEventListener('click',()=>openCourse(activeCourse.id));$('certificate-back').addEventListener('click',()=>openCourse(activeCourse.id));
 $('lesson-quiz-button').addEventListener('click',openQuiz);$('next-button').addEventListener('click',()=>openLesson(Math.min(activeLesson+1,activeCourse.lessons.length-1)));$('exam-button').addEventListener('click',()=>courseState(activeCourse.id).passed?showCertificate():showExam());
 $('quiz-form').addEventListener('submit',e=>{e.preventDefault();const l=activeCourse.lessons[activeLesson],score=grade('quiz-form',l.quiz,'lq'),result=$('quiz-result');result.classList.remove('hidden');if(score>=2){const s=courseState(activeCourse.id);if(!s.completed.includes(activeLesson))s.completed.push(activeLesson);s.completed.sort((a,b)=>a-b);save();result.innerHTML=`<strong>Boa! ${score}/3 — aula concluída.</strong><br>${l.quiz.map((x,i)=>`<p>${i+1}. ${x.explanation}</p>`).join('')}<button type="button" class="button button-primary" id="quiz-continue">Voltar ao curso ↗</button>`;$('quiz-continue').addEventListener('click',()=>openCourse(activeCourse.id));}else{result.innerHTML=`<strong>${score}/3 — ainda não foi dessa vez.</strong><br>Você precisa de 2 acertos. Revise a aula e tente novamente.<br>${l.quiz.map((x,i)=>`<p>${i+1}. ${x.explanation}</p>`).join('')}<button type="button" class="button button-ghost" id="quiz-retry">Tentar novamente</button>`;$('quiz-retry').addEventListener('click',openQuiz)}result.scrollIntoView({behavior:'smooth',block:'center'})});
@@ -234,4 +266,5 @@ document.querySelectorAll('[data-catalog-filter]').forEach(button => {
   });
 });
 
+applyPreferences();
 showHome();

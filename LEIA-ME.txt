@@ -1,0 +1,30 @@
+ACADEMY 085 — ATUALIZAÇÃO COMPLETA
+
+Arquivos do site:
+- index.html
+- styles.css
+- app.js
+
+O que mudou:
+- Lista de aulas em cartões escuros com destaque e estados de conclusão.
+- Conteúdo didático aprofundado nas aulas existentes.
+- Bitcoin do Zero ampliado para 11 aulas, com os pilares de oferta e demanda, gráficos e candles, tendências, suportes e resistências, estratégia de compras, metas, controle de perdas, taxas e segurança.
+- Avaliação final do Bitcoin do Zero ampliada; aprovação calculada em 80% da prova.
+- Duração dos cursos calculada a partir dos minutos de cada aula.
+- Catálogo organizado em três categorias: Bitcoin; Tecnologia e Segurança; Economia e Finanças.
+- Identidade visual com detalhes inspirados no Bitcoin.
+- Configurações de tema escuro/claro e cor de destaque (dourado, azul, verde e roxo), salvas no navegador.
+- Progresso dos cursos continua usando a chave academy085_progress_v1; não foi apagado nem renomeado.
+
+COMO ATUALIZAR PELO ANDROID/GITHUB:
+1. Baixe e extraia este ZIP.
+2. No repositório GitHub, abra a pasta onde ficam os arquivos atuais.
+3. Envie index.html, styles.css e app.js para essa mesma pasta, mantendo exatamente esses nomes.
+4. Confirme a substituição dos arquivos e faça o commit.
+5. Aguarde o GitHub Pages atualizar e recarregue o site.
+
+IMPORTANTE:
+- Faça uma cópia dos arquivos atuais antes de substituir.
+- O LEIA-ME.txt é apenas informativo; não precisa ser enviado ao site.
+- As preferências de aparência ficam salvas no navegador. O progresso dos cursos usa a chave antiga e é mantido.
+- A atualização foi validada por verificações estáticas e de sintaxe. Não foi publicada no GitHub Pages nem testada em todos os navegadores/dispositivos.
