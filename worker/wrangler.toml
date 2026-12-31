@@ -8,4 +8,4 @@ database_name = "academy085-db"
 database_id = "PREENCHA_COM_O_ID_REAL_DO_SEU_D1"
 
 [vars]
-ALLOWED_ORIGIN = "https://SEU-USUARIO.github.io"
+ALLOWED_ORIGIN = "https://darkdev085.github.io"
