@@ -5,7 +5,7 @@ compatibility_date = "2026-12-30"
 [[d1_databases]]
 binding = "DB"
 database_name = "academy085-db"
-database_id = "PREENCHA_COM_O_ID_REAL_DO_SEU_D1"
+database_id = "00000003-00000000-00005152-5a1eed21bdc804cea9052789e9e748a6"
 
 [vars]
 ALLOWED_ORIGIN = "https://darkdev085.github.io"
